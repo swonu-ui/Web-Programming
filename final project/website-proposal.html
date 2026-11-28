@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiHE.COM — Website Proposal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --ink: #34252b;
+    --muted: #76656c;
+    --paper: #fffaf7;
+    --rose: #f2c9d1;
+    --pink: #e99bac;
+    --berry: #8f4964;
+    --peach: #f5d9c5;
+    --lav: #e5dff3;
+    --line: #eadfe2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f0e9e8;
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.deck {
+    width: min(1120px, 96vw);
+    height: min(700px, 88vh);
+    min-height: 560px;
+    background: var(--paper);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px #5a334522;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 42px 10px;
+    font-size: 12px;
+    letter-spacing: .13em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: .16em;
+    color: var(--berry);
+}
+
+.slide {
+    display: none;
+    flex: 1;
+    padding: 24px 7.2% 68px;
+    animation: fade .35s ease;
+}
+
+.slide.active {
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes fade {
+    from {
+        opacity: .3;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1, h2, h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(44px, 6.3vw, 80px);
+    line-height: 1.02;
+}
+
+h2 {
+    font-size: clamp(32px, 4.3vw, 55px);
+    line-height: 1.07;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.kicker {
+    color: var(--berry);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    font-size: 18px;
+    max-width: 640px;
+    margin-top: 18px;
+}
+
+.pill {
+    display: inline-flex;
+    border: 1px solid #d9b8c5;
+    color: var(--berry);
+    border-radius: 99px;
+    padding: 8px 14px;
+    font-size: 12px;
+    letter-spacing: .06em;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 32px;
+    align-items: center;
+    height: 100%;
+}
+
+.hero h1 span {
+    color: var(--berry);
+}
+
+.hero-art {
+    background: linear-gradient(145deg, #f4dce0, #e8dff1);
+    border-radius: 28px;
+    min-height: 340px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.orbit {
+    width: 280px;
+    height: 280px;
+    border: 1px solid #b986a0;
+    border-radius: 50%;
+    position: absolute;
+    transform: rotate(-22deg);
+}
+
+.orbit:before {
+    content: "";
+    position: absolute;
+    inset: 28px;
+    border: 1px dashed #c89ab2;
+    border-radius: 50%;
+}
+
+.heart {
+    font-size: 120px;
+    filter: drop-shadow(0 12px 10px #a1546a33);
+    z-index: 2;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.bubble {
+    position: absolute;
+    background: #fffaf7dd;
+    border: 1px solid #fff;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 13px;
+    box-shadow: 0 8px 25px #8f496420;
+}
+
+.bubble.one {
+    top: 36px;
+    left: 22px;
+}
+
+.bubble.two {
+    right: 18px;
+    bottom: 35px;
+}
+
+.hero-bottom {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.search-demo {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    box-shadow: 0 10px 25px #6d3c4a0b;
+}
+
+.field {
+    background: #fbf5f3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #826f77;
+    font-size: 13px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.fakebtn {
+    background: var(--berry);
+    color: white;
+    border-radius: 12px;
+    padding: 13px 18px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 26px;
+    flex: 1;
+}
+
+.info-card {
+    border-radius: 20px;
+    padding: 24px;
+    background: #f7e9e7;
+}
+
+.info-card.alt {
+    background: #eeebf7;
+}
+
+.info-card h3 {
+    margin-bottom: 16px;
+}
+
+.info-card ul {
+    padding-left: 18px;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.feature {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 18px 20px;
+    background: #fff;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.feature:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #8f496415;
+}
+
+.feature .num {
+    font-size: 12px;
+    color: var(--berry);
+    letter-spacing: .12em;
+    font-weight: 700;
+}
+
+.feature h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.feature p {
+    font-size: 13px;
+}
+
+.flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.step {
+    border-radius: 18px;
+    background: #f6e7e6;
+    padding: 20px;
+    min-height: 145px;
+    transition: transform .2s;
+}
+
+.step:hover {
+    transform: translateY(-4px);
+}
+
+.step:nth-child(2) {
+    background: #f2e7f3;
+}
+
+.step:nth-child(3) {
+    background: #f8e9dc;
+}
+
+.step:nth-child(4) {
+    background: #e9ecdf;
+}
+
+.step strong {
+    display: block;
+    color: var(--berry);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.step h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.tech {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.tech div {
+    padding: 16px;
+    border-left: 3px solid var(--pink);
+    background: #fff;
+    border-radius: 0 12px 12px 0;
+}
+
+.tech b {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.tech p {
+    font-size: 13px;
+}
+
+.final-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 26px;
+    flex: 1;
+}
+
+.final-card {
+    padding: 22px;
+    border-radius: 20px;
+    background: #f6e6e7;
+}
+
+.final-card.future {
+    background: #ece7f5;
+}
+
+.final-card h3 {
+    margin-bottom: 12px;
+}
+
+.final-card p {
+    padding: 7px 0;
+    font-size: 14px;
+}
+
+.result {
+    margin-top: 16px;
+    background: var(--berry);
+    color: white;
+    padding: 18px 20px;
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 42px;
+    border-top: 1px solid #f0e4e5;
+    background: #fffaf7ee;
+    color: #897982;
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    color: var(--berry);
+    font-size: 17px;
+    transition: background .2s, transform .2s;
+}
+
+.control:hover {
+    background: #f4e3e7;
+    transform: scale(1.05);
+}
+
+.progress {
+    height: 3px;
+    background: #f1e5e6;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.progress span {
+    height: 100%;
+    display: block;
+    background: var(--berry);
+    width: 20%;
+    transition: width .25s;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: #d9c6ce;
+    padding: 0;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dot.active {
+    width: 18px;
+    border-radius: 9px;
+    background: var(--berry);
+}
+
+/* Responsive layout */
+@media(max-width:760px) {
+    body {
+        padding: 8px;
+    }
+
+    .deck {
+        height: 94vh;
+        min-height: 620px;
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    .topbar {
+        padding: 18px 22px 4px;
+    }
+
+    .slide {
+        padding: 22px 6% 74px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .hero-art {
+        min-height: 230px;
+    }
+
+    .heart {
+        font-size: 85px;
+    }
+
+    .orbit {
+        width: 210px;
+        height: 210px;
+    }
+
+    .cards,
+    .final-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card,
+    .final-card {
+        padding: 18px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feature {
+        padding: 14px;
+    }
+
+    .feature h3 {
+        font-size: 18px;
+    }
+
+    .flow {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .step {
+        min-height: 130px;
+    }
+
+    .tech {
+        grid-template-columns: 1fr;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .footer {
+        padding: 12px 18px;
+    }
+
+    .footer .dots {
+        display: none;
+    }
+}
+
+@media(max-width:430px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flow {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topbar {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="deck">
+
+    <!-- Header -->
+    <div class="topbar">
+        <span class="brand">BiHE.COM</span>
+        <span>Website Proposal · Web Programming</span>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" id="slide1">
+        <div class="hero">
+
+            <div>
+                <div class="kicker">Web programming · Project proposal</div>
+
+                <h1>BiHE<span>.COM</span></h1>
+
+                <h2 style="font-size:clamp(26px,3vw,36px);margin-top:14px">
+                    Two hearts.<br>
+                    One Wi-Fi password.
+                </h2>
+
+                <p class="subtitle">
+                    A proposed matrimonial website that helps people explore
+                    compatible partners through a simple, friendly and
+                    easy-to-use experience.
+                </p>
+
+                <div class="hero-bottom">
+                    <span class="pill">Prepared for: Web Programming Class</span>
+                    <span class="pill">Presenter: Saurav (202537255)</span>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="orbit"></div>
+                <div class="heart">♡</div>
+
+                <div class="bubble one">
+                    Find a meaningful connection.
+                </div>
+
+                <div class="bubble two">
+                    I am looking for · Age · Location
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" id="slide2">
+
+        <div class="kicker">01 / Project background</div>
+
+        <h2>Why propose BiHE.COM?</h2>
+
+        <p class="subtitle">
+            The idea is to make the first steps of partner discovery feel
+            clear, comfortable and approachable.
+        </p>
+
+        <div class="cards">
+
+            <div class="info-card">
+                <h3>The challenge</h3>
+
+                <ul>
+                    <li>Finding the right platform can feel overwhelming.</li>
+                    <li>Some services can feel formal or complicated for new users.</li>
+                    <li>Users need a clear way to search and understand profiles.</li>
+                    <li>Family expectations can also be part of the experience.</li>
+                </ul>
+            </div>
+
+            <div class="info-card alt">
+                <h3>The project goal</h3>
+
+                <ul>
+                    <li>Create a simple and friendly matrimonial website.</li>
+                    <li>Make the main search options easy to find.</li>
+                    <li>Present profiles in a clean, readable format.</li>
+                    <li>Use light humour while keeping the experience respectful.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" id="slide3">
+
+        <div class="kicker">02 / Proposed features</div>
+
+        <h2>What will users be able to do?</h2>
+
+        <p class="subtitle">
+            BiHE.COM combines practical matrimonial features with a few
+            light interactive elements.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <span class="num">01</span>
+                <h3>Search for matches</h3>
+                <p>Choose who you are looking for, an age range, religion and location.</p>
+            </div>
+
+            <div class="feature">
+                <span class="num">02</span>
+                <h3>Browse sample profiles</h3>
+                <p>View profile cards with basic details, short bios and Like / Pass actions.</p>
+            </div>
+
+            <div class="feature">
+                <span class="num">03</span>
+                <h3>Try interactive tools</h3>
+                <p>Use the compatibility calculator, spouse quiz and Dealbreaker Bingo.</p>
+            </div>
+
+            <div class="feature">
+                <span class="num">04</span>
+                <h3>Understand the service</h3>
+                <p>Read how it works, compare plans and open common questions in the FAQ.</p>
+            </div>
+
+            <div class="feature">
+                <span class="num">05</span>
+                <h3>Choose a preferred tone</h3>
+                <p>Parents’ Mode changes selected text into a humorous parent-style voice.</p>
+            </div>
+
+            <div class="feature">
+                <span class="num">06</span>
+                <h3>Join the platform</h3>
+                <p>Complete a sign-up form with basic information and simple input validation.</p>
+            </div>
+
+        </div>
+
+        <p style="font-size:12px;margin-top:16px">
+            Note: Profiles and matches in the current demo use sample data.
+            They are not real users.
+        </p>
+
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" id="slide4">
+
+        <div class="kicker">03 / User experience & development</div>
+
+        <h2>How will the website work?</h2>
+
+        <p class="subtitle">
+            A visitor can move through the main sections in a few clear steps.
+        </p>
+
+        <div class="flow">
+
+            <div class="step">
+                <strong>01</strong>
+                <h3>Search</h3>
+                <p>Select basic match preferences.</p>
+            </div>
+
+            <div class="step">
+                <strong>02</strong>
+                <h3>Explore</h3>
+                <p>Browse profile cards and bios.</p>
+            </div>
+
+            <div class="step">
+                <strong>03</strong>
+                <h3>Interact</h3>
+                <p>Like a profile or try a fun tool.</p>
+            </div>
+
+            <div class="step">
+                <strong>04</strong>
+                <h3>Join</h3>
+                <p>Complete the sign-up form.</p>
+            </div>
+
+        </div>
+
+        <div class="kicker" style="margin-top:30px;margin-bottom:12px">
+            Technology
+        </div>
+
+        <div class="tech">
+
+            <div>
+                <b>HTML</b>
+                <p>Builds the page structure and content.</p>
+            </div>
+
+            <div>
+                <b>CSS</b>
+                <p>Controls colours, spacing, layout and responsive design.</p>
+            </div>
+
+            <div>
+                <b>Vanilla JavaScript</b>
+                <p>Adds interactions such as buttons, quiz logic and form validation.</p>
+            </div>
+
+        </div>
+
+        <p style="font-size:13px;margin-top:18px">
+            The current version is a front-end prototype and does not require
+            a server to demonstrate its sample interactions.
+        </p>
+
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" id="slide5">
+
+        <div class="kicker">04 / Scope & next steps</div>
+
+        <h2>Start with a prototype.<br>Expand in stages.</h2>
+
+        <p class="subtitle">
+            The proposed development can begin with the front end and add
+            real platform services later.
+        </p>
+
+        <div class="final-grid">
+
+            <div class="final-card">
+
+                <h3>Current prototype</h3>
+
+                <p><b>What the demo includes</b></p>
+
+                <p>✓ Responsive single-page website</p>
+                <p>✓ Sample profiles and interactive features</p>
+                <p>✓ Front-end form validation and visual feedback</p>
+                <p>✓ No real accounts or data storage</p>
+
+            </div>
+
+            <div class="final-card future">
+
+                <h3>Future development</h3>
+
+                <p><b>What a real service would need</b></p>
+
+                <p>＋ Backend and database to store user profiles</p>
+                <p>＋ Secure registration, login and account settings</p>
+                <p>＋ Real matching, messaging and profile verification</p>
+                <p>＋ Privacy, safety and moderation features</p>
+
+            </div>
+
+        </div>
+
+        <div class="result">
+            Expected result: a clear, approachable prototype that
+            demonstrates core web programming skills and can be developed further.
+        </div>
+
+    </section>
+
+    <!-- Footer/navigation -->
+    <div class="footer">
+
+        <span id="footlabel">BiHE.COM · WEBSITE PROPOSAL</span>
+
+        <div class="controls">
+            <button class="control" id="prev" aria-label="Previous slide">←</button>
+
+            <span id="counter">01 / 05</span>
+
+            <button class="control" id="next" aria-label="Next slide">→</button>
+        </div>
+
+        <div class="dots" id="dots" aria-label="Slide navigation"></div>
+
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress">
+        <span id="progress"></span>
+    </div>
+
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+
+const dotsContainer = document.getElementById('dots');
+
+let current = 0;
+
+// Create slide indicator dots
+slides.forEach((_, i) => {
+
+    const dot = document.createElement('button');
+
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+
+    dot.title = `Go to slide ${i + 1}`;
+
+    dot.setAttribute('aria-label', dot.title);
+
+    dot.addEventListener('click', () => showSlide(i));
+
+    dotsContainer.appendChild(dot);
+
+});
+
+const dots = [...dotsContainer.children];
+
+// Function to display a slide
+function showSlide(index) {
+
+    // Loop around when reaching the first or last slide
+    current = (index + slides.length) % slides.length;
+
+    // Show selected slide and hide others
+    slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+    });
+
+    // Update active dot
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === current);
+    });
+
+    // Update slide number
+    document.getElementById('counter').textContent =
+        `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+
+    // Update progress bar
+    document.getElementById('progress').style.width =
+        ((current + 1) / slides.length * 100) + '%';
+
+    document.getElementById('footlabel').textContent =
+        `BiHE.COM · WEBSITE PROPOSAL`;
+}
+
+// Next slide
+document.getElementById('next').addEventListener('click', () => {
+    showSlide(current + 1);
+});
+
+// Previous slide
+document.getElementById('prev').addEventListener('click', () => {
+    showSlide(current - 1);
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        showSlide(current + 1);
+    }
+
+    if (e.key === 'ArrowLeft') {
+        showSlide(current - 1);
+    }
+
+});
+
+// Mobile swipe navigation
+let startX = 0;
+
+document.querySelector('.deck').addEventListener('touchstart', e => {
+    startX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+document.querySelector('.deck').addEventListener('touchend', e => {
+
+    const dx = e.changedTouches[0].screenX - startX;
+
+    if (Math.abs(dx) > 55) {
+        showSlide(current + (dx < 0 ? 1 : -1));
+    }
+
+}, { passive: true });
+
+// Initialize first slide
+showSlide(0);
+</script>
+
+</body>
+</html>
