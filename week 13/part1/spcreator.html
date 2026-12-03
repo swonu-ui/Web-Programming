@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Student Profile Creator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: "Comic Sans MS", cursive;
+      background: linear-gradient(135deg, #fff0f6, #edf4ff, #fff8dc);
+      color: #51465f;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      color: #a45c91;
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #82758e;
+      margin-top: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #f4d9eb;
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 8px 22px rgba(150, 110, 150, 0.10);
+    }
+
+    h2 {
+      color: #a45c91;
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label, legend {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 7px;
+      color: #66516f;
+    }
+
+    input:not([type="radio"]):not([type="file"]),
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e6d9ef;
+      border-radius: 12px;
+      background: #fffafd;
+      color: #51465f;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #c68fc2;
+      box-shadow: 0 0 0 3px #f8e8f5;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #988a9d;
+      margin-top: 5px;
+    }
+
+    .error {
+      color: #d94d70;
+      font-size: 12px;
+      margin-top: 5px;
+      min-height: 16px;
+    }
+
+    .invalid {
+      border-color: #e66b82 !important;
+      background: #fff5f6 !important;
+    }
+
+    fieldset {
+      border: 2px solid #e6d9ef;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .year-options {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .year-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    input[type="radio"] {
+      accent-color: #bb78b0;
+    }
+
+    .counter {
+      text-align: right;
+      font-size: 12px;
+      color: #8a7b91;
+      margin-top: 5px;
+    }
+
+    .counter.over {
+      color: #d94d70;
+      font-weight: bold;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      background: #fffafd;
+      border: 2px dashed #d9b6d7;
+      border-radius: 12px;
+      font-family: inherit;
+    }
+
+    .photo-preview {
+      display: none;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-top: 12px;
+      border: 4px solid #f3d5e9;
+    }
+
+    .skill-input {
+      display: flex;
+      gap: 8px;
+    }
+
+    .skill-input input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .skill-input button {
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      background: #d9c4f2;
+      color: #57436d;
+      font-family: inherit;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: #fce1ef;
+      color: #965b83;
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag button {
+      border: none;
+      background: transparent;
+      color: #b64f78;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .buttons button {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .buttons button:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.97);
+    }
+
+    .submit-btn {
+      background: #d9b5dc;
+      color: #604366;
+    }
+
+    .reset-btn {
+      background: #dce9fb;
+      color: #526b91;
+    }
+
+    .form-summary {
+      color: #d94d70;
+      font-size: 13px;
+      margin-top: 14px;
+      min-height: 18px;
+    }
+
+    /* Profile preview */
+
+    .preview-panel {
+      background: linear-gradient(160deg, #fff7fc, #f1f5ff);
+      text-align: center;
+      position: sticky;
+      top: 20px;
+    }
+
+    .preview-placeholder {
+      padding: 35px 10px;
+      color: #a99bb0;
+    }
+
+    .preview-placeholder .emoji {
+      font-size: 45px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .profile-card {
+      display: none;
+      background: white;
+      border: 2px solid #efd9eb;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #f5dcec;
+      background: #f8eaf5;
+      margin-bottom: 12px;
+    }
+
+    .avatar-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #a45c91;
+      margin: 0 auto 12px;
+    }
+
+    .profile-card h3 {
+      color: #a45c91;
+      font-size: 23px;
+      margin: 5px 0;
+    }
+
+    .profile-meta {
+      color: #82758e;
+      font-size: 13px;
+      margin: 8px 0 18px;
+    }
+
+    .profile-bio {
+      background: #fff5fa;
+      border-radius: 14px;
+      padding: 14px;
+      line-height: 1.6;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-skills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 15px;
+    }
+
+    .preview-skills span {
+      background: #e9e3fb;
+      color: #69558c;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .preview-count {
+      color: #a092a7;
+      font-size: 11px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-panel {
+        position: static;
+      }
+
+      header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <h1>🌷 My Student Profile Creator 🌷</h1>
+      <p>Create your own cute student profile!</p>
+    </header>
+
+    <main class="layout">
+
+      <!-- FORM -->
+      <section class="panel">
+        <h2>✨ Personal Information</h2>
+
+        <form id="profileForm" novalidate>
+
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            >
+            <div class="error" id="nameError"></div>
+          </div>
+
+          <div class="field">
+            <label for="studentId">Student ID *</label>
+            <input
+              type="text"
+              id="studentId"
+              name="studentId"
+              placeholder="10-digit student ID"
+              inputmode="numeric"
+              maxlength="10"
+              required
+            >
+            <div class="hint">Your ID must contain exactly 10 digits.</div>
+            <div class="error" id="idError"></div>
+          </div>
+
+          <div class="field">
+            <label for="major">Major *</label>
+            <select id="major" name="major" required>
+              <option value="">-- Select your major --</option>
+              <option>Computer Engineering</option>
+              <option>Software Engineering</option>
+              <option>Cybersecurity</option>
+              <option>Artificial Intelligence</option>
+              <option>Semiconductor Engineering</option>
+              <option>Business Administration</option>
+              <option>Media Communication</option>
+            </select>
+            <div class="error" id="majorError"></div>
+          </div>
+
+          <div class="field">
+            <fieldset>
+              <legend>Academic Year *</legend>
+              <div class="year-options">
+                <label><input type="radio" name="year" value="1"> 1st Year</label>
+                <label><input type="radio" name="year" value="2"> 2nd Year</label>
+                <label><input type="radio" name="year" value="3"> 3rd Year</label>
+                <label><input type="radio" name="year" value="4"> 4th Year</label>
+              </div>
+            </fieldset>
+            <div class="error" id="yearError"></div>
+          </div>
+
+          <div class="field">
+            <label for="bio">About Me *</label>
+            <textarea
+              id="bio"
+              name="bio"
+              maxlength="200"
+              placeholder="Write a little introduction about yourself..."
+              required
+            ></textarea>
+            <div class="counter" id="bioCounter">0 / 200 characters</div>
+            <div class="error" id="bioError"></div>
+          </div>
+
+          <div class="field">
+            <label for="photo">Profile Photo *</label>
+            <input type="file" id="photo" accept="image/*">
+            <div class="hint">Choose an image smaller than 2 MB.</div>
+            <img id="photoPreview" class="photo-preview" alt="Selected profile photo">
+            <div class="error" id="photoError"></div>
+          </div>
+
+          <div class="field">
+            <label for="skillInput">My Skills (Optional)</label>
+            <div class="skill-input">
+              <input
+                type="text"
+                id="skillInput"
+                placeholder="e.g. HTML, JavaScript"
+              >
+              <button type="button" id="addSkill">Add +</button>
+            </div>
+            <div class="hint">Press Enter or click Add to create a skill tag.</div>
+            <div class="skill-tags" id="skillTags"></div>
+          </div>
+
+          <div class="buttons">
+            <button type="submit" class="submit-btn">Save Profile ♡</button>
+            <button type="reset" class="reset-btn">Reset ↺</button>
+          </div>
+
+          <div class="form-summary" id="formSummary" aria-live="polite"></div>
+
+        </form>
+      </section>
+
+      <!-- PREVIEW -->
+      <section class="panel preview-panel" id="previewSection" tabindex="-1">
+        <h2>💗 Profile Preview</h2>
+
+        <div class="preview-placeholder" id="placeholder">
+          <span class="emoji">🌸</span>
+          <p>Your profile will appear here!</p>
+          <p>Fill in the form and click Save Profile.</p>
+        </div>
+
+        <article class="profile-card" id="profileCard">
+          <img id="profileImage" class="profile-avatar" alt="Profile photo">
+          <div id="avatarFallback" class="profile-avatar avatar-fallback" style="display:none;">🌷</div>
+
+          <h3 id="previewName"></h3>
+          <div class="profile-meta" id="previewMeta"></div>
+
+          <div class="profile-bio">
+            <strong>About Me</strong>
+            <p id="previewBio"></p>
+          </div>
+
+          <div>
+            <strong style="display:block; margin-top:18px;">My Skills</strong>
+            <div class="preview-skills" id="previewSkills"></div>
+          </div>
+
+          <div class="preview-count" id="previewCount"></div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Get elements from the HTML
+    const form = document.getElementById("profileForm");
+
+    const fullName = document.getElementById("fullName");
+    const studentId = document.getElementById("studentId");
+    const major = document.getElementById("major");
+    const bio = document.getElementById("bio");
+    const photo = document.getElementById("photo");
+
+    const skillInput = document.getElementById("skillInput");
+    const addSkillButton = document.getElementById("addSkill");
+    const skillTags = document.getElementById("skillTags");
+
+    const photoPreview = document.getElementById("photoPreview");
+
+    let skills = [];
+    let selectedPhoto = null;
+    let photoURL = null;
+    let attempted = false;
+
+    // Display the bio character count
+    bio.addEventListener("input", function () {
+      const count = bio.value.length;
+      const counter = document.getElementById("bioCounter");
+
+      counter.textContent = count + " / 200 characters";
+      counter.classList.toggle("over", count > 200);
+    });
+
+    // Allow digits only in the student ID
+    studentId.addEventListener("input", function () {
+      studentId.value = studentId.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    // Add a skill tag
+    function addSkill() {
+      const skill = skillInput.value.trim();
+
+      if (skill === "") {
+        return;
+      }
+
+      // Prevent duplicate skills (case-insensitive)
+      const alreadyExists = skills.some(
+        item => item.toLowerCase() === skill.toLowerCase()
+      );
+
+      if (alreadyExists) {
+        alert("This skill has already been added!");
+        skillInput.value = "";
+        return;
+      }
+
+      skills.push(skill);
+      skillInput.value = "";
+
+      displaySkills();
+    }
+
+    addSkillButton.addEventListener("click", addSkill);
+
+    // Enter adds a skill instead of submitting the form
+    skillInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addSkill();
+      }
+    });
+
+    // Show skill tags on the page
+    function displaySkills() {
+      skillTags.innerHTML = "";
+
+      skills.forEach(function (skill, index) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+
+        const name = document.createElement("span");
+        name.textContent = skill;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", "Remove " + skill);
+
+        removeButton.addEventListener("click", function () {
+          skills.splice(index, 1);
+          displaySkills();
+        });
+
+        tag.appendChild(name);
+        tag.appendChild(removeButton);
+        skillTags.appendChild(tag);
+      });
+    }
+
+    // Preview the selected photo
+    photo.addEventListener("change", function () {
+      const file = photo.files[0];
+
+      selectedPhoto = file || null;
+
+      if (photoURL) {
+        URL.revokeObjectURL(photoURL);
+        photoURL = null;
+      }
+
+      if (!file) {
+        photoPreview.style.display = "none";
+        photoPreview.removeAttribute("src");
+        clearError("photoError");
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        selectedPhoto = null;
+        photo.value = "";
+        photoPreview.style.display = "none";
+        showError("photoError", "Please choose an image file.");
+        return;
+      }
+
+      if (file.size >= 2 * 1024 * 1024) {
+        selectedPhoto = null;
+        photo.value = "";
+        photoPreview.style.display = "none";
+        showError("photoError", "Your photo must be smaller than 2 MB.");
+        return;
+      }
+
+      clearError("photoError");
+
+      photoURL = URL.createObjectURL(file);
+      photoPreview.src = photoURL;
+      photoPreview.style.display = "block";
+    });
+
+    // Show an error message
+    function showError(id, message) {
+      document.getElementById(id).textContent = message;
+    }
+
+    // Clear an error message
+    function clearError(id) {
+      document.getElementById(id).textContent = "";
+    }
+
+    // Validate one field
+    function validateField(field) {
+      if (field === "fullName") {
+        const value = fullName.value.trim();
+
+        if (value.length < 2) {
+          showError("nameError", "Name must contain at least 2 characters.");
+          return false;
+        }
+      }
+
+      if (field === "studentId") {
+        if (!/^\d{10}$/.test(studentId.value)) {
+          showError("idError", "Student ID must be exactly 10 digits.");
+          return false;
+        }
+      }
+
+      if (field === "major") {
+        if (major.value === "") {
+          showError("majorError", "Please select your major.");
+          return false;
+        }
+      }
+
+      if (field === "year") {
+        if (!document.querySelector('input[name="year"]:checked')) {
+          showError("yearError", "Please select your academic year.");
+          return false;
+        }
+      }
+
+      if (field === "bio") {
+        if (bio.value.trim() === "") {
+          showError("bioError", "Please write a short introduction.");
+          return false;
+        }
+
+        if (bio.value.length > 200) {
+          showError("bioError", "Your bio cannot exceed 200 characters.");
+          return false;
+        }
+      }
+
+      if (field === "photo") {
+        if (!selectedPhoto) {
+          showError("photoError", "Please upload a profile photo.");
+          return false;
+        }
+      }
+
+      // Clear the error if the field is valid
+      const errorIds = {
+        fullName: "nameError",
+        studentId: "idError",
+        major: "majorError",
+        year: "yearError",
+        bio: "bioError",
+        photo: "photoError"
+      };
+
+      if (errorIds[field]) {
+        clearError(errorIds[field]);
+      }
+
+      return true;
+    }
+
+    // Validate after leaving a field
+    fullName.addEventListener("blur", () => validateField("fullName"));
+    studentId.addEventListener("blur", () => validateField("studentId"));
+    major.addEventListener("change", () => validateField("major"));
+    bio.addEventListener("blur", () => validateField("bio"));
+
+    document.querySelectorAll('input[name="year"]').forEach(function (radio) {
+      radio.addEventListener("change", () => validateField("year"));
+    });
+
+    // Validate the entire form
+    function validateForm() {
+      const fields = [
+        "fullName",
+        "studentId",
+        "major",
+        "year",
+        "bio",
+        "photo"
+      ];
+
+      let isValid = true;
+
+      fields.forEach(function (field) {
+        if (!validateField(field)) {
+          isValid = false;
+        }
+      });
+
+      return isValid;
+    }
+
+    // Submit the form
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      attempted = true;
+
+      if (!validateForm()) {
+        document.getElementById("formSummary").textContent =
+          "Please fix the highlighted fields before saving.";
+
+        // Focus the first invalid field
+        const firstInvalid = document.querySelector(
+          ".invalid, input:invalid"
+        );
+
+        const firstErrorField = [
+          fullName, studentId, major, bio, photo
+        ].find(field => {
+          const error = field.parentElement.querySelector(".error");
+          return error && error.textContent !== "";
+        });
+
+        if (firstErrorField) {
+          firstErrorField.focus();
+        } else {
+          document.querySelector('input[name="year"]').focus();
+        }
+
+        return;
+      }
+
+      document.getElementById("formSummary").textContent = "";
+
+      createProfile();
+    });
+
+    // Create the profile preview
+    function createProfile() {
+      const year = document.querySelector(
+        'input[name="year"]:checked'
+      ).value;
+
+      document.getElementById("placeholder").style.display = "none";
+      document.getElementById("profileCard").style.display = "block";
+
+      document.getElementById("previewName").textContent =
+        fullName.value.trim();
+
+      document.getElementById("previewMeta").textContent =
+        "ID: " + studentId.value +
+        "  ·  Year " + year +
+        "  ·  " + major.value;
+
+      document.getElementById("previewBio").textContent = bio.value;
+
+      const profileImage = document.getElementById("profileImage");
+      const avatarFallback = document.getElementById("avatarFallback");
+
+      if (photoURL) {
+        profileImage.src = photoURL;
+        profileImage.style.display = "inline-block";
+        avatarFallback.style.display = "none";
+      } else {
+        profileImage.style.display = "none";
+        avatarFallback.style.display = "flex";
+      }
+
+      const previewSkills = document.getElementById("previewSkills");
+      previewSkills.innerHTML = "";
+
+      if (skills.length === 0) {
+        const noSkills = document.createElement("span");
+        noSkills.textContent = "No skills added yet";
+        previewSkills.appendChild(noSkills);
+      } else {
+        skills.forEach(function (skill) {
+          const tag = document.createElement("span");
+          tag.textContent = skill;
+          previewSkills.appendChild(tag);
+        });
+      }
+
+      document.getElementById("previewCount").textContent =
+        bio.value.length + " / 200 characters";
+
+      // Move keyboard focus to the preview
+      document.getElementById("previewSection").focus();
+    }
+
+    // Reset everything
+    form.addEventListener("reset", function () {
+      skills = [];
+      selectedPhoto = null;
+      attempted = false;
+
+      if (photoURL) {
+        URL.revokeObjectURL(photoURL);
+        photoURL = null;
+      }
+
+      displaySkills();
+
+      photoPreview.style.display = "none";
+      photoPreview.removeAttribute("src");
+
+      document.getElementById("bioCounter").textContent =
+        "0 / 200 characters";
+
+      document.getElementById("bioCounter").classList.remove("over");
+
+      document.querySelectorAll(".error").forEach(function (error) {
+        error.textContent = "";
+      });
+
+      document.getElementById("formSummary").textContent = "";
+
+      document.getElementById("profileCard").style.display = "none";
+      document.getElementById("placeholder").style.display = "block";
+
+      document.getElementById("profileImage").removeAttribute("src");
+      document.getElementById("avatarFallback").style.display = "none";
+    });
+  </script>
+</body>
+</html>

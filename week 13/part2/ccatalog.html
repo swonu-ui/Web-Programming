@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovely Course Catalog</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", cursive;
+  background: #fff5fa;
+  color: #554c68;
+}
+
+header {
+  background: linear-gradient(120deg, #f8dced, #e4e6ff, #fff0c9);
+  padding: 35px 20px;
+  text-align: center;
+  border-bottom: 3px solid #f0d6e9;
+}
+
+header h1 {
+  font-size: 34px;
+  color: #a45d91;
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 0;
+  color: #7d6e88;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.welcome {
+  background: #fff;
+  border: 2px solid #f1d9ec;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.welcome h2 {
+  color: #a45d91;
+  margin: 0 0 5px;
+}
+
+.welcome p {
+  margin: 0;
+  color: #91849b;
+  font-size: 14px;
+}
+
+.wishlist-count {
+  background: #fce3ef;
+  color: #a45d91;
+  padding: 11px 17px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.filters {
+  background: #fff;
+  border: 2px solid #eee0f1;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e8dced;
+  border-radius: 12px;
+  background: #fffaff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #554c68;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #c58fbe;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-heading h2 {
+  color: #a45d91;
+  margin: 0;
+}
+
+#courseCount {
+  color: #98869e;
+  font-size: 13px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.course-card {
+  background: white;
+  border: 2px solid #f0ddea;
+  border-radius: 20px;
+  padding: 20px;
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px #dfc8dc66;
+}
+
+.course-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.course-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  font-size: 28px;
+}
+
+.pink { background: #ffe2f0; }
+.blue { background: #e1edff; }
+.yellow { background: #fff0c9; }
+.purple { background: #eee3ff; }
+.green { background: #e0f5e8; }
+.peach { background: #ffe8dc; }
+
+.wish-btn {
+  border: none;
+  background: #fff0f5;
+  color: #c26b96;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.wish-btn.active {
+  background: #f8d5e6;
+  color: #d64e86;
+}
+
+.category {
+  display: inline-block;
+  background: #f4eaff;
+  color: #8c69a6;
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: 20px;
+  margin-top: 15px;
+  width: fit-content;
+}
+
+.course-card h3 {
+  color: #a45d91;
+  margin: 10px 0 7px;
+  font-size: 19px;
+}
+
+.description {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #84798d;
+  flex: 1;
+}
+
+.course-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #96899d;
+  margin: 12px 0;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 9px;
+}
+
+.card-buttons button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 11px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.details-btn {
+  background: #e8eaff;
+  color: #6c6eaa;
+}
+
+.enroll-btn {
+  background: #f8dced;
+  color: #985b87;
+}
+
+.card-buttons button:hover {
+  filter: brightness(0.96);
+}
+
+.empty {
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  padding: 45px;
+  color: #9988a0;
+  display: none;
+  border: 2px dashed #ead7e8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #a18fa5;
+  font-size: 13px;
+}
+
+/* Details modal */
+
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #51445d88;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal {
+  background: #fffafd;
+  border: 3px solid #f0d9ed;
+  border-radius: 23px;
+  max-width: 480px;
+  width: 100%;
+  padding: 25px;
+  position: relative;
+  animation: pop 0.2s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  border: none;
+  background: #fce4ef;
+  color: #a45d91;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal h2 {
+  color: #a45d91;
+}
+
+.modal p {
+  line-height: 1.7;
+  color: #81758a;
+}
+
+.modal .enroll-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+@media (max-width: 850px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌸 Lovely Course Catalog 🌸</h1>
+  <p>Find a course, discover something new, and grow your skills!</p>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <div>
+      <h2>Welcome, little learner! ♡</h2>
+      <p>Explore our courses and find your next favorite subject.</p>
+    </div>
+
+    <div class="wishlist-count">
+      ♡ Wishlist: <span id="wishlistCount">0</span>
+    </div>
+  </section>
+
+  <section class="filters">
+
+    <div class="filter-row">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search for a course..."
+      >
+
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="Programming">Programming</option>
+        <option value="Technology">Technology</option>
+        <option value="Design">Design</option>
+        <option value="Business">Business</option>
+        <option value="Data Science">Data Science</option>
+      </select>
+
+      <select id="sortFilter">
+        <option value="default">Sort: Default</option>
+        <option value="az">Name: A to Z</option>
+        <option value="za">Name: Z to A</option>
+        <option value="credits">Credits: Low to High</option>
+      </select>
+    </div>
+
+  </section>
+
+  <div class="section-heading">
+    <h2>✨ Explore Courses</h2>
+    <span id="courseCount"></span>
+  </div>
+
+  <section class="course-grid" id="courseGrid"></section>
+
+  <div class="empty" id="emptyMessage">
+    <div style="font-size:40px">🧸</div>
+    <h3>No courses found!</h3>
+    <p>Try another search or category.</p>
+  </div>
+
+</div>
+
+<footer>
+  Made with ♡ for curious minds · Happy Learning! 🌷
+</footer>
+
+<!-- Course details modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="close-btn" id="closeModal">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+
+// Course information
+const courses = [
+  {
+    id: 1,
+    name: "Web Programming",
+    category: "Programming",
+    icon: "💻",
+    color: "pink",
+    credits: 3,
+    duration: "16 weeks",
+    instructor: "Professor Kim",
+    description: "Learn how to create beautiful and interactive websites using HTML, CSS, and JavaScript.",
+    details: "This course introduces the fundamentals of web development. Students learn HTML structure, CSS styling, JavaScript programming, DOM manipulation, and responsive web design. By the end, you will build your own interactive website."
+  },
+  {
+    id: 2,
+    name: "Pixel Art Workshop",
+    category: "Design",
+    icon: "🎨",
+    color: "purple",
+    credits: 2,
+    duration: "12 weeks",
+    instructor: "Professor Lee",
+    description: "Explore colors, shapes, digital illustration, and creative visual storytelling.",
+    details: "Discover digital art fundamentals, composition, color theory, and illustration techniques. Create your own collection of digital artwork."
+  },
+  {
+    id: 3,
+    name: "Data Detective",
+    category: "Data Science",
+    icon: "🔍",
+    color: "blue",
+    credits: 3,
+    duration: "16 weeks",
+    instructor: "Professor Park",
+    description: "Discover patterns in data and learn how to turn information into insights.",
+    details: "Learn data collection, organization, visualization, and basic statistical analysis. Work with real-world datasets to discover meaningful patterns."
+  },
+  {
+    id: 4,
+    name: "Digital Dream Lab",
+    category: "Technology",
+    icon: "🤖",
+    color: "yellow",
+    credits: 3,
+    duration: "15 weeks",
+    instructor: "Professor Choi",
+    description: "Discover emerging technologies and explore the future of digital innovation.",
+    details: "Explore artificial intelligence, automation, digital systems, and modern technology trends through practical activities and discussions."
+  },
+  {
+    id: 5,
+    name: "Code Quest",
+    category: "Programming",
+    icon: "🧩",
+    color: "green",
+    credits: 3,
+    duration: "16 weeks",
+    instructor: "Professor Han",
+    description: "Develop problem-solving skills through programming challenges and algorithms.",
+    details: "Understand programming logic, variables, loops, functions, and algorithms. Practice solving problems through small coding projects."
+  },
+  {
+    id: 6,
+    name: "Startup Garden",
+    category: "Business",
+    icon: "🌱",
+    color: "green",
+    credits: 2,
+    duration: "12 weeks",
+    instructor: "Professor Jung",
+    description: "Turn creative ideas into business plans and learn the basics of entrepreneurship.",
+    details: "Learn business planning, market research, teamwork, communication, and entrepreneurship. Develop and present a simple startup idea."
+  },
+  {
+    id: 7,
+    name: "Cyber Shield Academy",
+    category: "Technology",
+    icon: "🛡️",
+    color: "blue",
+    credits: 3,
+    duration: "16 weeks",
+    instructor: "Professor Yoon",
+    description: "Understand online safety, digital security, and the basics of cybersecurity.",
+    details: "Explore cybersecurity fundamentals, digital privacy, network safety, common threats, and responsible online behavior."
+  },
+  {
+    id: 8,
+    name: "Creative Thinking Studio",
+    category: "Design",
+    icon: "💡",
+    color: "peach",
+    credits: 2,
+    duration: "10 weeks",
+    instructor: "Professor Seo",
+    description: "Practice creative thinking, idea development, and innovative problem-solving.",
+    details: "Use brainstorming, mind mapping, design thinking, and collaboration to develop original ideas and creative solutions."
+  },
+  {
+    id: 9,
+    name: "Machine Learning Magic",
+    category: "Data Science",
+    icon: "✨",
+    color: "purple",
+    credits: 3,
+    duration: "16 weeks",
+    instructor: "Professor Lim",
+    description: "Get introduced to machine learning and how computers learn from data.",
+    details: "Study the basics of machine learning, datasets, model training, classification, and practical applications of intelligent systems."
+  }
+];
+
+// Store wishlist course IDs
+let wishlist = [];
+
+// Get HTML elements
+const courseGrid = document.getElementById("courseGrid");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortFilter = document.getElementById("sortFilter");
+
+// Display courses
+function displayCourses(list) {
+
+  courseGrid.innerHTML = "";
+
+  document.getElementById("courseCount").textContent =
+    list.length + " courses available";
+
+  document.getElementById("emptyMessage").style.display =
+    list.length === 0 ? "block" : "none";
+
+  list.forEach(function(course) {
+
+    const card = document.createElement("article");
+    card.className = "course-card";
+
+    const isSaved = wishlist.includes(course.id);
+
+    card.innerHTML = `
+      <div class="course-top">
+        <div class="course-icon ${course.color}">
+          ${course.icon}
+        </div>
+
+        <button
+          class="wish-btn ${isSaved ? "active" : ""}"
+          onclick="toggleWishlist(${course.id})"
+          aria-label="Toggle wishlist"
+        >
+          ${isSaved ? "♥" : "♡"}
+        </button>
+      </div>
+
+      <span class="category">${course.category}</span>
+
+      <h3>${course.name}</h3>
+
+      <p class="description">${course.description}</p>
+
+      <div class="course-info">
+        <span>📚 ${course.credits} Credits</span>
+        <span>⏰ ${course.duration}</span>
+      </div>
+
+      <div class="card-buttons">
+        <button
+          class="details-btn"
+          onclick="showDetails(${course.id})"
+        >
+          Details
+        </button>
+
+        <button
+          class="enroll-btn"
+          onclick="enrollCourse(${course.id})"
+        >
+          Enroll ♡
+        </button>
+      </div>
+    `;
+
+    courseGrid.appendChild(card);
+  });
+}
+
+// Search and filter courses
+function filterCourses() {
+
+  const searchText = searchInput.value.toLowerCase();
+  const selectedCategory = categoryFilter.value;
+  const sorting = sortFilter.value;
+
+  let filtered = courses.filter(function(course) {
+
+    const matchesSearch =
+      course.name.toLowerCase().includes(searchText) ||
+      course.description.toLowerCase().includes(searchText) ||
+      course.category.toLowerCase().includes(searchText);
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      course.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (sorting === "az") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  if (sorting === "za") {
+    filtered.sort((a, b) => b.name.localeCompare(a.name));
+  }
+
+  if (sorting === "credits") {
+    filtered.sort((a, b) => a.credits - b.credits);
+  }
+
+  displayCourses(filtered);
+}
+
+// Add or remove wishlist item
+function toggleWishlist(id) {
+
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(item => item !== id);
+  } else {
+    wishlist.push(id);
+  }
+
+  document.getElementById("wishlistCount").textContent =
+    wishlist.length;
+
+  filterCourses();
+}
+
+// Show course details
+function showDetails(id) {
+
+  const course = courses.find(item => item.id === id);
+
+  document.getElementById("modalContent").innerHTML = `
+    <div class="course-icon ${course.color}">
+      ${course.icon}
+    </div>
+
+    <span class="category">${course.category}</span>
+
+    <h2>${course.name}</h2>
+
+    <p>${course.details}</p>
+
+    <p><strong>Instructor:</strong> ${course.instructor}</p>
+    <p><strong>Credits:</strong> ${course.credits}</p>
+    <p><strong>Duration:</strong> ${course.duration}</p>
+
+    <button
+      class="enroll-btn"
+      onclick="enrollCourse(${course.id})"
+    >
+      Enroll in this course ♡
+    </button>
+  `;
+
+  document.getElementById("modalBg").style.display = "flex";
+}
+
+// Close details
+document.getElementById("closeModal").addEventListener("click", function() {
+  document.getElementById("modalBg").style.display = "none";
+});
+
+document.getElementById("modalBg").addEventListener("click", function(event) {
+  if (event.target === this) {
+    this.style.display = "none";
+  }
+});
+
+// Enroll in course
+function enrollCourse(id) {
+
+  const course = courses.find(item => item.id === id);
+
+  alert("Yay! You selected " + course.name + " 🌸");
+
+  document.getElementById("modalBg").style.display = "none";
+}
+
+// Search and filter event listeners
+searchInput.addEventListener("input", filterCourses);
+categoryFilter.addEventListener("change", filterCourses);
+sortFilter.addEventListener("change", filterCourses);
+
+// Initial display
+displayCourses(courses);
+
+</script>
+
+</body>
+</html>

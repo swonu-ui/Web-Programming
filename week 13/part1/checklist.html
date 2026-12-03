@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Skills Picker ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg,
+        #ffe4ef, #e6edff, #fff1d3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #66576f;
+}
+
+.container {
+    width: 100%;
+    max-width: 620px;
+    background: #fffafd;
+    border: 3px solid white;
+    border-radius: 28px;
+    padding: 38px;
+    box-shadow: 0 15px 40px #b9a4c533;
+}
+
+.decoration {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    text-align: center;
+    color: #b46e9d;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9a8aa5;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.skill-section {
+    background: #f9f2ff;
+    border: 2px solid #eee3f5;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.legend {
+    color: #896e9e;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.counter-box {
+    background: #fff;
+    border: 2px solid #f0e2f3;
+    padding: 13px 16px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.counter {
+    color: #a56f9b;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.counter span {
+    color: #b68bb6;
+}
+
+.status {
+    font-size: 12px;
+    color: #a797b0;
+}
+
+.progress-bg {
+    height: 9px;
+    background: #eee4f3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #f5a9cc, #bca9ed);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 2px solid #eee3f5;
+    border-radius: 14px;
+    padding: 15px;
+    cursor: pointer;
+    transition: .2s;
+    color: #806c94;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.skill:hover {
+    transform: translateY(-3px);
+    border-color: #dba5cb;
+}
+
+.skill:has(input:checked) {
+    background: #fce5f1;
+    border-color: #e6a4c6;
+    color: #a65f88;
+}
+
+.skill input {
+    width: 17px;
+    height: 17px;
+    accent-color: #d68eb7;
+    cursor: pointer;
+}
+
+.warning {
+    display: none;
+    background: #fff0f0;
+    border: 2px solid #f4c5cd;
+    color: #cf7186;
+    padding: 13px;
+    border-radius: 13px;
+    font-size: 13px;
+    margin-top: 17px;
+    line-height: 1.6;
+}
+
+.warning.show {
+    display: block;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    text-align: center;
+    color: #a18aa9;
+    font-size: 13px;
+    margin-top: 20px;
+    min-height: 22px;
+}
+
+.reset-btn {
+    display: block;
+    margin: 22px auto 0;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #f5a9cc, #bca9ed);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.reset-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px #d6b6e555;
+}
+
+.selected-box {
+    margin-top: 20px;
+    padding: 16px;
+    background: #fff4e5;
+    border-radius: 15px;
+}
+
+.selected-box h3 {
+    font-size: 14px;
+    color: #a17c50;
+    margin-bottom: 10px;
+}
+
+.selected-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tag {
+    background: white;
+    border: 1px solid #f0d6a9;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #98774d;
+}
+
+.empty {
+    color: #b6a18a;
+    font-size: 12px;
+}
+
+.footer {
+    text-align: center;
+    color: #b5a5be;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 24px 17px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="decoration">
+        🌷 ✨ ♡ ✨ 🌷
+    </div>
+
+    <h1>My Skills Picker!</h1>
+
+    <p class="subtitle">
+        Choose your favorite skills and show off
+        what you've learned! 💗
+    </p>
+
+    <div class="skill-section">
+
+        <div class="legend">
+            ♡ Pick Your Top Skills
+        </div>
+
+        <!-- COUNTER -->
+        <div class="counter-box">
+
+            <div class="counter">
+                Selected:
+                <span id="count">0 / 3</span>
+            </div>
+
+            <div class="status" id="status">
+                Just getting started!
+            </div>
+
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-bg">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <!-- SKILL CHECKBOXES -->
+        <div class="skills">
+
+            <label class="skill">
+                <input type="checkbox" value="HTML">
+                🌐 HTML
+            </label>
+
+            <label class="skill">
+                <input type="checkbox" value="CSS">
+                🎨 CSS
+            </label>
+
+            <label class="skill">
+                <input type="checkbox" value="JavaScript">
+                ⚡ JavaScript
+            </label>
+
+            <label class="skill">
+                <input type="checkbox" value="React">
+                ⚛️ React
+            </label>
+
+            <label class="skill">
+                <input type="checkbox" value="Node.js">
+                🟢 Node.js
+            </label>
+
+            <label class="skill">
+                <input type="checkbox" value="Python">
+                🐍 Python
+            </label>
+
+        </div>
+
+        <!-- WARNING -->
+        <div class="warning" id="warning" role="alert">
+            ⚠️ Oops! Please select at most 3 skills.
+            You can uncheck a skill to reduce your selection.
+        </div>
+
+        <!-- MESSAGE -->
+        <p class="message" id="message" aria-live="polite">
+            Choose your first skill! 🌸
+        </p>
+
+    </div>
+
+    <!-- SELECTED SKILLS -->
+    <div class="selected-box">
+
+        <h3>💌 Your Selected Skills</h3>
+
+        <div class="selected-list" id="selectedList">
+            <span class="empty">
+                Your selected skills will appear here...
+            </span>
+        </div>
+
+    </div>
+
+    <!-- RESET BUTTON -->
+    <button class="reset-btn" id="reset">
+        Reset Selection ✿
+    </button>
+
+    <p class="footer">
+        Made with love and a little bit of magic ♡
+    </p>
+
+</div>
+
+<script>
+
+// Available skills
+const SKILLS = [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Python"
+];
+
+// Store selected skills
+let selected = [];
+
+// Get HTML elements
+const checkboxes = document.querySelectorAll(
+    '.skills input[type="checkbox"]'
+);
+
+const count = document.getElementById("count");
+const warning = document.getElementById("warning");
+const message = document.getElementById("message");
+const progress = document.getElementById("progress");
+const status = document.getElementById("status");
+const selectedList = document.getElementById("selectedList");
+
+// TOGGLE SKILL
+function toggle(skill, checked) {
+
+    if (checked) {
+
+        // Add skill to selected array
+        selected = [...selected, skill];
+
+    } else {
+
+        // Remove skill from selected array
+        selected = selected.filter(
+            item => item !== skill
+        );
+
+    }
+
+    updateDisplay();
+}
+
+// UPDATE DISPLAY
+function updateDisplay() {
+
+    const total = selected.length;
+
+    // Update counter
+    count.textContent = `${total} / 3`;
+
+    // Update progress bar (maximum 3)
+    const percentage = Math.min(total / 3, 1) * 100;
+
+    progress.style.width = percentage + "%";
+
+    // Show warning when more than 3 are selected
+    if (total > 3) {
+
+        warning.classList.add("show");
+
+        message.textContent =
+            "Please reduce your selection to 3 skills! 💭";
+
+        status.textContent = "Too many skills!";
+
+    } else {
+
+        warning.classList.remove("show");
+
+        if (total === 0) {
+
+            message.textContent =
+                "Choose your first skill! 🌸";
+
+            status.textContent = "Just getting started!";
+
+        } else if (total === 3) {
+
+            message.textContent =
+                "Perfect! You've selected 3 skills! ✨";
+
+            status.textContent = "Selection complete!";
+
+        } else {
+
+            message.textContent =
+                "Looking good! Choose more if you like ♡";
+
+            status.textContent =
+                `${3 - total} more recommended`;
+
+        }
+    }
+
+    // Update selected skill tags
+    if (total === 0) {
+
+        selectedList.innerHTML =
+            '<span class="empty">Your selected skills will appear here...</span>';
+
+    } else {
+
+        selectedList.innerHTML = selected.map(skill =>
+            `<span class="tag">${skill}</span>`
+        ).join("");
+
+    }
+
+}
+
+// CHECKBOX EVENTS
+checkboxes.forEach(checkbox => {
+
+    checkbox.addEventListener("change", function() {
+
+        toggle(this.value, this.checked);
+
+    });
+
+});
+
+// RESET ALL SKILLS
+document.getElementById("reset").addEventListener(
+    "click", function() {
+
+        // Clear selected array
+        selected = [];
+
+        // Uncheck all checkboxes
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = false;
+        });
+
+        // Refresh the screen
+        updateDisplay();
+
+    }
+);
+
+// INITIAL DISPLAY
+updateDisplay();
+
+</script>
+
+</body>
+</html>

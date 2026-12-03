@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A pastel study guide with answers to four React Router practice exercises.">
+  <meta name="theme-color" content="#fff7fb">
+  <title>React Router Study Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pink: #f5a8c7;
+      --pink-light: #fff0f6;
+      --pink-dark: #8d315f;
+      --purple: #b9a5e8;
+      --purple-light: #f2edff;
+      --purple-dark: #60457e;
+      --blue-light: #edfbfd;
+      --text: #55445f;
+      --muted: #695c70;
+      --border: #f0dfeb;
+      --white: #fff;
+      --shadow: 0 12px 30px rgba(100, 70, 120, 0.1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 38px 18px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 8%, #ffe1ed 0, transparent 24rem),
+        radial-gradient(circle at 92% 18%, #e5dcff 0, transparent 26rem),
+        radial-gradient(circle at 80% 92%, #dff8fa 0, transparent 23rem),
+        #fff9fc;
+      font: 16px/1.65 Arial, Helvetica, sans-serif;
+    }
+
+    .study-guide {
+      width: min(100%, 850px);
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+      padding: clamp(26px, 6vw, 46px) 24px;
+      border: 2px solid var(--white);
+      border-radius: 28px;
+      background: linear-gradient(130deg, #fff0f6, #f2edff 58%, #edfbfd);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .decoration {
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--purple-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--pink-dark);
+      font-size: clamp(27px, 5vw, 39px);
+      line-height: 1.2;
+    }
+
+    .hero > p:last-child {
+      max-width: 580px;
+      margin: 12px auto 0;
+      color: var(--muted);
+    }
+
+    .questions {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question {
+      overflow: hidden;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 7px 20px rgba(100, 70, 120, 0.06);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .question[open] {
+      border-color: var(--purple);
+      box-shadow: var(--shadow);
+    }
+
+    .question summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 19px 21px;
+      color: var(--purple-dark);
+      font-size: 16px;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .question summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .question summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      margin-left: auto;
+      color: var(--pink-dark);
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .question[open] summary::after {
+      content: "−";
+    }
+
+    .question summary:focus-visible {
+      outline: 3px solid var(--pink-dark);
+      outline-offset: -4px;
+    }
+
+    .question-number {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--pink-dark);
+      background: var(--pink-light);
+      font-size: 13px;
+    }
+
+    .question-title {
+      padding-top: 2px;
+    }
+
+    .question-title code,
+    .answer code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: var(--purple-dark);
+      background: var(--purple-light);
+      font: 0.91em ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .answer {
+      padding: 0 22px 22px 65px;
+      color: var(--muted);
+    }
+
+    .answer p {
+      margin: 0 0 12px;
+    }
+
+    .answer p:last-child {
+      margin-bottom: 0;
+    }
+
+    .answer pre {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 16px;
+      border: 1px solid #e8def5;
+      border-radius: 13px;
+      background: #faf8ff;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .answer pre code {
+      padding: 0;
+      color: #51425f;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 20px 12px 30px;
+      }
+
+      .hero {
+        border-radius: 22px;
+      }
+
+      .question summary {
+        gap: 10px;
+        padding: 16px;
+        font-size: 15px;
+      }
+
+      .answer {
+        padding: 0 16px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="study-guide">
+    <header class="hero">
+      <div class="decoration" aria-hidden="true">🌷 ✨ ♡</div>
+      <p class="eyebrow">React Router · Practice Exercises 1–4</p>
+      <h1>Study Guide</h1>
+      <p>Review the questions, explore each answer, and let the routing concepts bloom.</p>
+    </header>
+
+    <section class="questions" aria-label="React Router questions and answers">
+      <details class="question">
+        <summary>
+          <span class="question-number" aria-hidden="true">1</span>
+          <span class="question-title">What does <code>&lt;Link to="/profile"&gt;</code> do differently from <code>&lt;a href="/profile"&gt;</code>?</span>
+        </summary>
+        <div class="answer">
+          <p><code>&lt;Link&gt;</code> stops the browser's normal navigation and lets React Router change the URL with the History API, then render the matching route. No request goes to the server and React state is kept. A plain <code>&lt;a href&gt;</code> makes the browser load the whole page again from the server, so the app restarts and all state is lost.</p>
+        </div>
+      </details>
+
+      <details class="question">
+        <summary>
+          <span class="question-number" aria-hidden="true">2</span>
+          <span class="question-title">How do you read both parameters from <code>/products/:productId/reviews/:reviewId</code>?</span>
+        </summary>
+        <div class="answer">
+          <pre><code>function ReviewDetail() {
+  const { productId, reviewId } = useParams();
+  // /products/42/reviews/7 → productId = "42", reviewId = "7"
+  return &lt;h2&gt;Review {reviewId} for Product {productId}&lt;/h2&gt;;
+}</code></pre>
+          <p>Both values are strings; use <code>Number(productId)</code> when a number is needed.</p>
+        </div>
+      </details>
+
+      <details class="question">
+        <summary>
+          <span class="question-number" aria-hidden="true">3</span>
+          <span class="question-title">How do you redirect to <code>/success</code> so Back doesn’t return to the form?</span>
+        </summary>
+        <div class="answer">
+          <pre><code>const navigate = useNavigate();
+
+// After a successful submit:
+navigate('/success', { replace: true });</code></pre>
+          <p><code>replace: true</code> swaps the form's history entry for <code>/success</code> instead of adding a new one, so Back skips the form.</p>
+        </div>
+      </details>
+
+      <details class="question">
+        <summary>
+          <span class="question-number" aria-hidden="true">4</span>
+          <span class="question-title">What is <code>&lt;Outlet /&gt;</code> for, and where does it go?</span>
+        </summary>
+        <div class="answer">
+          <p>It is a placeholder inside a parent (layout) route's component that marks where the matched child route's element is rendered. It goes in the layout, for example between the navbar and the footer. The layout stays on screen and only the Outlet's content changes.</p>
+        </div>
+      </details>
+    </section>
+
+    <footer>React Router practice · Keep learning! ♡</footer>
+  </main>
+</body>
+</html>

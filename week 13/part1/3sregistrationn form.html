@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel Dream Registration ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg,
+        #ffe4ef, #e6edff, #fff3d6);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    color: #62566d;
+}
+
+.container {
+    width: 100%;
+    max-width: 530px;
+    background: #fffafd;
+    padding: 38px;
+    border-radius: 28px;
+    box-shadow: 0 15px 40px #b9a4c533;
+    border: 3px solid white;
+    position: relative;
+}
+
+.decor {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: #b46e9d;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #9a8aa5;
+    margin-bottom: 27px;
+}
+
+.step-text {
+    font-size: 14px;
+    color: #a879a3;
+    margin-bottom: 13px;
+    font-weight: bold;
+}
+
+.progress {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 30px;
+}
+
+.bar {
+    flex: 1;
+    height: 10px;
+    background: #eee8f5;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.bar.active {
+    background: linear-gradient(90deg,
+        #f5a8cb, #bba9ed);
+}
+
+h2 {
+    color: #8970a9;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #776780;
+    font-weight: bold;
+}
+
+input:not([type="checkbox"]):not([type="radio"]) {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #eee3f5;
+    border-radius: 13px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: #62566d;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: #dba5cb;
+    box-shadow: 0 0 0 3px #fbe7f2;
+}
+
+input::placeholder {
+    color: #c1b6c9;
+}
+
+.error {
+    color: #df7595;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 15px;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.option {
+    background: #f8efff;
+    border: 2px solid #e9d9f5;
+    padding: 12px 15px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.option:has(input:checked) {
+    background: #fce3f0;
+    border-color: #e6a4c6;
+}
+
+.inline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.review {
+    background: #f8f3ff;
+    border-radius: 16px;
+    padding: 17px;
+    margin-top: 20px;
+}
+
+.review div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #ddcce9;
+    font-size: 13px;
+}
+
+.review div:last-child {
+    border: none;
+}
+
+.review strong {
+    color: #9877ad;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button {
+    border: none;
+    padding: 13px 24px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(.97);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.previous {
+    background: #eee8f7;
+    color: #806c94;
+}
+
+.next {
+    background: linear-gradient(100deg,
+        #f5a9cc, #bca9ed);
+    color: white;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.success {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.success .heart {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.success h2 {
+    color: #cf86ae;
+}
+
+.success p {
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.restart {
+    background: #f3dcef;
+    color: #9b6992;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    color: #b5a5be;
+    font-size: 11px;
+    margin-top: 24px;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="registration">
+
+        <div class="decor">🌷 ✨ ♡ ✨ 🌷</div>
+
+        <h1>Join Our Little World!</h1>
+
+        <p class="subtitle">
+            Create your account, one little step at a time ♡
+        </p>
+
+        <p class="step-text" id="stepText">
+            Step 1 of 3 · Personal Information
+        </p>
+
+        <div class="progress">
+            <div class="bar active"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <form id="form" novalidate>
+
+            <!-- STEP 1 -->
+            <section class="step">
+
+                <h2>♡ Tell us about yourself</h2>
+
+                <div class="field">
+                    <label for="name">Your Name 🌸</label>
+                    <input id="name" placeholder="Enter your name">
+                    <p class="error" id="nameError"></p>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address 💌</label>
+                    <input id="email" type="email"
+                    placeholder="example@email.com">
+                    <p class="error" id="emailError"></p>
+                </div>
+
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="step hidden">
+
+                <h2>♡ Create your account</h2>
+
+                <div class="field">
+                    <label for="username">Username 🧸</label>
+                    <input id="username"
+                    placeholder="Choose a username">
+                    <p class="error" id="usernameError"></p>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password 🔐</label>
+                    <input id="password" type="password"
+                    placeholder="At least 8 characters">
+                    <p class="error" id="passwordError"></p>
+                </div>
+
+                <div class="field">
+                    <label for="confirm">Confirm Password 💗</label>
+                    <input id="confirm" type="password"
+                    placeholder="Enter password again">
+                    <p class="error" id="confirmError"></p>
+                </div>
+
+            </section>
+
+            <!-- STEP 3 -->
+            <section class="step hidden">
+
+                <h2>♡ A few preferences</h2>
+
+                <label>Your Role 🌼</label>
+
+                <div class="options">
+
+                    <label class="option">
+                        <input type="radio" name="role"
+                        value="Student" checked>
+                        Student 🎒
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="role"
+                        value="TA">
+                        TA 📚
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="role"
+                        value="Instructor">
+                        Instructor 🍀
+                    </label>
+
+                </div>
+
+                <label class="inline">
+                    <input type="checkbox" id="newsletter">
+                    Subscribe to our newsletter 💌
+                </label>
+
+                <h2 style="margin-top:25px">
+                    ♡ Review Your Details
+                </h2>
+
+                <div class="review" id="review"></div>
+
+            </section>
+
+            <div class="buttons">
+                <button type="button" class="previous"
+                id="previous" disabled>
+                    ← Previous
+                </button>
+
+                <button type="button" class="next"
+                id="next" disabled>
+                    Next Step →
+                </button>
+            </div>
+
+        </form>
+
+        <p class="footer">
+            Made with love and a little bit of magic ♡
+        </p>
+
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="success" class="success hidden">
+
+        <div class="heart">🎀💗</div>
+
+        <h2>You're All Registered!</h2>
+
+        <p id="welcome"></p>
+
+        <p>Welcome to our little community! 🌷</p>
+
+        <button class="restart" onclick="restart()">
+            Start Again ♡
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+const steps = document.querySelectorAll(".step");
+const bars = document.querySelectorAll(".bar");
+
+const next = document.getElementById("next");
+const previous = document.getElementById("previous");
+
+let current = 0;
+
+const fields = [
+    "name", "email", "username",
+    "password", "confirm"
+];
+
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+function validate() {
+
+    let valid = true;
+
+    document.querySelectorAll(".error").forEach(e => {
+        e.textContent = "";
+    });
+
+    function error(id, message) {
+        document.getElementById(id + "Error").textContent = message;
+        valid = false;
+    }
+
+    if (current === 0) {
+
+        if (getValue("name").length < 2)
+            error("name", "Please enter at least 2 characters.");
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(getValue("email")))
+            error("email", "Please enter a valid email.");
+
+    }
+
+    if (current === 1) {
+
+        if (getValue("username").length < 3)
+            error("username", "At least 3 characters required.");
+
+        if (/\s/.test(getValue("username")))
+            error("username", "Spaces are not allowed.");
+
+        if (getValue("password").length < 8)
+            error("password", "Password must be at least 8 characters.");
+
+        if (getValue("confirm") !== getValue("password"))
+            error("confirm", "Passwords do not match.");
+
+    }
+
+    return valid;
+}
+
+function updateButton() {
+    next.disabled = !validate();
+}
+
+function updateStep() {
+
+    steps.forEach((step, index) => {
+        step.classList.toggle("hidden", index !== current);
+    });
+
+    bars.forEach((bar, index) => {
+        bar.classList.toggle("active", index <= current);
+    });
+
+    const titles = [
+        "Personal Information",
+        "Account Setup",
+        "Preferences & Review"
+    ];
+
+    document.getElementById("stepText").textContent =
+        `Step ${current + 1} of 3 · ${titles[current]}`;
+
+    previous.disabled = current === 0;
+
+    next.textContent =
+        current === 2 ? "Submit ♡" : "Next Step →";
+
+    if (current === 2) {
+        showReview();
+    }
+
+    updateButton();
+}
+
+function showReview() {
+
+    const role = document.querySelector(
+        'input[name="role"]:checked'
+    ).value;
+
+    document.getElementById("review").innerHTML = `
+        <div><strong>Name</strong><span>${escapeHTML(getValue("name"))}</span></div>
+        <div><strong>Email</strong><span>${escapeHTML(getValue("email"))}</span></div>
+        <div><strong>Username</strong><span>${escapeHTML(getValue("username"))}</span></div>
+        <div><strong>Password</strong><span>${"•".repeat(getValue("password").length)}</span></div>
+        <div><strong>Role</strong><span>${role}</span></div>
+        <div><strong>Newsletter</strong><span>${document.getElementById("newsletter").checked ? "Yes 💌" : "No"}</span></div>
+    `;
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+next.addEventListener("click", () => {
+
+    if (!validate()) return;
+
+    if (current < 2) {
+        current++;
+        updateStep();
+    } else {
+        submitForm();
+    }
+});
+
+previous.addEventListener("click", () => {
+
+    if (current > 0) {
+        current--;
+        updateStep();
+    }
+});
+
+fields.forEach(id => {
+    document.getElementById(id).addEventListener(
+        "input", updateButton
+    );
+});
+
+document.querySelectorAll('input[name="role"]').forEach(input => {
+    input.addEventListener("change", showReview);
+});
+
+document.getElementById("newsletter").addEventListener(
+    "change", showReview
+);
+
+function submitForm() {
+
+    const fullFormObject = {
+        name: getValue("name"),
+        email: getValue("email"),
+        username: getValue("username"),
+        password: getValue("password"),
+        role: document.querySelector(
+            'input[name="role"]:checked'
+        ).value,
+        newsletter: document.getElementById("newsletter").checked
+    };
+
+    console.log(fullFormObject);
+
+    document.getElementById("registration").classList.add("hidden");
+
+    document.getElementById("success").classList.remove("hidden");
+
+    document.getElementById("welcome").textContent =
+        `Welcome, ${fullFormObject.name}! Your registration is complete.`;
+}
+
+function restart() {
+
+    document.getElementById("form").reset();
+
+    current = 0;
+
+    document.getElementById("success").classList.add("hidden");
+
+    document.getElementById("registration").classList.remove("hidden");
+
+    updateStep();
+}
+
+updateStep();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pastel Contact Form ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg,
+        #ffe4ef, #e6edff, #fff1d3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #66576f;
+}
+
+.container {
+    width: 100%;
+    max-width: 570px;
+    background: #fffafd;
+    border: 3px solid white;
+    border-radius: 28px;
+    padding: 38px;
+    box-shadow: 0 15px 40px #b9a4c533;
+}
+
+.decoration {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    text-align: center;
+    color: #b46e9d;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #9a8aa5;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #826d91;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input, textarea {
+    width: 100%;
+    border: 2px solid #eee3f5;
+    border-radius: 14px;
+    padding: 13px 15px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: #66576f;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, textarea:focus {
+    border-color: #dba5cb;
+    box-shadow: 0 0 0 3px #fbe7f2;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #c1b6c9;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.error {
+    color: #df7595;
+    font-size: 12px;
+    margin-top: 6px;
+    min-height: 15px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(100deg,
+        #f5a9cc, #bca9ed);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px #d6b6e555;
+}
+
+.success {
+    text-align: center;
+    padding: 25px 5px;
+}
+
+.success-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.success h2 {
+    color: #c27fa8;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.success p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.success-btn {
+    background: linear-gradient(100deg,
+        #f5a9cc, #bca9ed);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 24px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.footer {
+    text-align: center;
+    color: #b5a5be;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 25px 19px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- CONTACT FORM PAGE -->
+    <div id="formPage">
+
+        <div class="decoration">
+            🌷 ✨ ♡ ✨ 🌷
+        </div>
+
+        <h1>Get in Touch!</h1>
+
+        <p class="subtitle">
+            Have something to share?
+            We'd love to hear from you! 💌
+        </p>
+
+        <form id="contactForm" novalidate>
+
+            <!-- NAME -->
+            <div class="section">
+
+                <label for="name">
+                    Your Name 🌸
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name..."
+                >
+
+                <p class="error" id="nameError"></p>
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="section">
+
+                <label for="email">
+                    Email Address 💌
+                </label>
+
+                <input
+                    type="text"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                >
+
+                <p class="error" id="emailError"></p>
+
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="section">
+
+                <label for="message">
+                    Your Message 🧸
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write something lovely..."
+                ></textarea>
+
+                <p class="error" id="messageError"></p>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Send Message ♡
+            </button>
+
+        </form>
+
+        <p class="footer">
+            Made with love and a little bit of magic ♡
+        </p>
+
+    </div>
+
+    <!-- SUCCESS PAGE -->
+    <div id="successPage" class="success hidden">
+
+        <div class="success-icon">
+            💌🌷💗
+        </div>
+
+        <h2>Thank You!</h2>
+
+        <p id="successMessage"></p>
+
+        <p>
+            Your message has been received.
+            We hope to connect with you soon! ✨
+        </p>
+
+        <button
+            type="button"
+            class="success-btn"
+            id="anotherMessage"
+        >
+            Send Another Message ♡
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// Initial empty form
+const EMPTY = {
+    name: "",
+    email: "",
+    message: ""
+};
+
+// Store form data
+let form = {...EMPTY};
+
+// Store errors
+let errors = {};
+
+// Get HTML elements
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const messageInput = document.getElementById("message");
+
+const formPage = document.getElementById("formPage");
+const successPage = document.getElementById("successPage");
+
+// HANDLE INPUT CHANGES
+function handleChange(event) {
+
+    const { name, value } = event.target;
+
+    // Update the corresponding form field
+    form = {
+        ...form,
+        [name]: value
+    };
+
+    // Clear the error for this field
+    errors[name] = "";
+
+    document.getElementById(name + "Error").textContent = "";
+}
+
+// VALIDATE FORM
+function validateForm() {
+
+    errors = {};
+
+    // Validate name
+    if (!form.name.trim()) {
+        errors.name = "Name is required.";
+    }
+
+    // Validate email
+    if (!form.email.trim()) {
+
+        errors.email = "Email is required.";
+
+    } else if (!/\S+@\S+\.\S+/.test(form.email)) {
+
+        errors.email = "Enter a valid email address.";
+
+    }
+
+    // Validate message
+    if (!form.message.trim()) {
+        errors.message = "Message is required.";
+    }
+
+    return errors;
+}
+
+// DISPLAY ERROR MESSAGES
+function displayErrors() {
+
+    document.getElementById("nameError").textContent =
+        errors.name || "";
+
+    document.getElementById("emailError").textContent =
+        errors.email || "";
+
+    document.getElementById("messageError").textContent =
+        errors.message || "";
+}
+
+// HANDLE FORM SUBMISSION
+function handleSubmit(event) {
+
+    event.preventDefault();
+
+    // Get the latest form values
+    form = {
+        name: nameInput.value,
+        email: emailInput.value,
+        message: messageInput.value
+    };
+
+    // Validate all fields
+    validateForm();
+
+    // If errors exist, display them
+    if (Object.keys(errors).length > 0) {
+
+        displayErrors();
+
+        return;
+    }
+
+    // Successful submission
+    console.log("Contact form:", form);
+
+    // Show personalized thank-you message
+    document.getElementById("successMessage").textContent =
+        `Thank you, ${form.name.trim()}! We'll be in touch. ♡`;
+
+    // Reset form data
+    form = {...EMPTY};
+
+    document.getElementById("contactForm").reset();
+
+    // Switch screens
+    formPage.classList.add("hidden");
+    successPage.classList.remove("hidden");
+
+}
+
+// HANDLE EACH INPUT
+[nameInput, emailInput, messageInput].forEach(input => {
+
+    input.addEventListener("input", handleChange);
+
+});
+
+// SUBMIT EVENT
+document.getElementById("contactForm").addEventListener(
+    "submit", handleSubmit
+);
+
+// SEND ANOTHER MESSAGE
+document.getElementById("anotherMessage").addEventListener(
+    "click", function() {
+
+        // Clear errors
+        errors = {};
+
+        displayErrors();
+
+        // Show form again
+        successPage.classList.add("hidden");
+        formPage.classList.remove("hidden");
+
+    }
+);
+
+</script>
+
+</body>
+</html>

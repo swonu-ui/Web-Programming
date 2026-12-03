@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rai Swonu's interactive React Router portfolio challenge.">
+  <meta name="theme-color" content="#fff7fb">
+  <title>Rai Swonu | Portfolio Challenge</title>
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@remix-run/router@1.21.1/dist/router.umd.min.js"></script>
+  <script src="https://unpkg.com/react-router@6.28.2/dist/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.28.2/dist/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #41354b;
+      --muted: #71677a;
+      --pink: #ad3f72;
+      --pink-light: #fff0f6;
+      --purple: #674d91;
+      --purple-light: #f3edff;
+      --blue: #286874;
+      --blue-light: #eaf9fb;
+      --line: #eadde8;
+      --paper: #fff;
+      --shadow: 0 18px 48px rgba(90, 56, 88, 0.1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 18px 48px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 9%, #ffe1ed 0, transparent 26rem),
+        radial-gradient(ellipse at 93% 16%, #e8e0ff 0, transparent 28rem),
+        radial-gradient(ellipse at 85% 92%, #ddf6f7 0, transparent 24rem),
+        #fffafd;
+      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #7946ad;
+      outline-offset: 3px;
+    }
+
+    .app {
+      width: min(100%, 1060px);
+      margin: 0 auto;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 24px rgba(90, 56, 88, 0.08);
+    }
+
+    .browser-controls {
+      display: flex;
+      gap: 5px;
+    }
+
+    .browser-button {
+      display: inline-grid;
+      min-width: 36px;
+      min-height: 36px;
+      place-items: center;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--purple);
+      background: var(--paper);
+      cursor: pointer;
+    }
+
+    .browser-button:hover,
+    .filter-button:hover {
+      background: var(--purple-light);
+    }
+
+    .address-bar {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      padding: 7px 12px;
+      border: 1px solid #eee6ef;
+      border-radius: 10px;
+      color: var(--muted);
+      background: #fbf9fc;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .address-bar code {
+      font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .try-bad-url {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--purple);
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .try-bad-url:hover {
+      background: #503873;
+    }
+
+    .site {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 17px 22px;
+      border-bottom: 1px solid #f1e8f0;
+      background: rgba(255, 252, 254, 0.9);
+    }
+
+    .nav-link {
+      padding: 8px 17px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .nav-link:hover {
+      background: var(--pink-light);
+      color: var(--pink);
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: var(--pink);
+    }
+
+    main {
+      min-height: 510px;
+      padding: clamp(24px, 5vw, 56px);
+    }
+
+    .page-heading {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #58365f;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      color: #58365f;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.12rem);
+    }
+
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid #f5dfeb;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(255, 255, 255, 0.92) 0 5rem, transparent 5.1rem),
+        linear-gradient(135deg, #fff4f8 0%, #f5f0ff 55%, #eefbfc 100%);
+    }
+
+    .home-hero::after {
+      position: absolute;
+      right: 3.3rem;
+      bottom: 1.6rem;
+      color: rgba(173, 63, 114, 0.2);
+      content: "✦";
+      font-size: 3.5rem;
+      transform: rotate(12deg);
+    }
+
+    .home-hero .lead {
+      max-width: 560px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stat {
+      padding: 16px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--purple);
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-note {
+      margin: 20px 2px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      align-items: start;
+      gap: 28px;
+    }
+
+    .portrait-wrap {
+      width: 168px;
+      height: 168px;
+      overflow: hidden;
+      border: 6px solid #fff;
+      border-radius: 50%;
+      background: var(--pink-light);
+      box-shadow: 0 9px 26px rgba(90, 56, 88, 0.15);
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+    }
+
+    .about-copy {
+      max-width: 680px;
+    }
+
+    .about-copy > p {
+      color: var(--muted);
+    }
+
+    .info-block {
+      margin-top: 25px;
+    }
+
+    .info-block h2 {
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+
+    .education-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .education-list li + li {
+      margin-top: 5px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border: 1px solid #e8def5;
+      border-radius: 999px;
+      color: var(--purple);
+      background: var(--purple-light);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .projects-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .projects-heading .page-heading {
+      margin-bottom: 0;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    .filter-button {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--purple);
+      color: #fff;
+      background: var(--purple);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      display: block;
+      min-height: 175px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: inherit;
+      background: #fff;
+      box-shadow: 0 7px 18px rgba(90, 56, 88, 0.05);
+      text-decoration: none;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: #d7c3e6;
+      box-shadow: 0 13px 26px rgba(90, 56, 88, 0.11);
+    }
+
+    .project-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .project-icon {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--pink-light);
+      font-size: 21px;
+    }
+
+    .tech-label {
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--blue);
+      background: var(--blue-light);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .project-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #58365f;
+      font-size: 17px;
+    }
+
+    .project-card small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .back-button {
+      margin: 0 0 22px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--purple);
+      background: #fff;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .back-button:hover {
+      background: var(--purple-light);
+    }
+
+    .detail-card,
+    .not-found-card {
+      max-width: 720px;
+      padding: clamp(24px, 5vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fff 0%, #fff8fc 100%);
+      box-shadow: 0 10px 28px rgba(90, 56, 88, 0.07);
+    }
+
+    .detail-card h1 {
+      margin-bottom: 14px;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .detail-card p:not(.eyebrow) {
+      color: var(--muted);
+    }
+
+    .detail-tech {
+      display: inline-flex;
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--purple);
+      background: var(--purple-light);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .not-found-number {
+      margin: 0 0 4px;
+      color: var(--pink);
+      font-size: clamp(4rem, 12vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.08em;
+    }
+
+    .home-link {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      color: #fff;
+      background: var(--pink);
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      background: #873052;
+    }
+
+    footer {
+      padding: 17px 24px;
+      border-top: 1px solid #f1e8f0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+
+      .browser-bar {
+        flex-wrap: wrap;
+      }
+
+      .address-bar {
+        order: 1;
+        flex-basis: 100%;
+      }
+
+      .try-bad-url {
+        margin-left: auto;
+      }
+
+      .site {
+        border-radius: 22px;
+      }
+
+      main {
+        min-height: 460px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-wrap {
+        width: 136px;
+        height: 136px;
+      }
+
+      .projects-heading {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .filter-group {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .stat strong {
+        min-width: 34px;
+      }
+
+      .navbar {
+        gap: 2px;
+        padding-inline: 8px;
+      }
+
+      .nav-link {
+        padding-inline: 13px;
+      }
+
+      .browser-controls {
+        gap: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const {
+      MemoryRouter,
+      Routes,
+      Route,
+      NavLink,
+      Link,
+      Outlet,
+      useParams,
+      useNavigate,
+      useLocation,
+    } = ReactRouterDOM;
+
+    const profile = {
+      name: 'Rai Swonu',
+      bio: 'I am a Computer Engineering student at Gachon University who enjoys building accessible, responsive websites and practical web applications.',
+      education: [
+        'Computer Engineering, Gachon University',
+        'Web Programming (K0126_002), 2026',
+      ],
+      skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Accessibility', 'Git'],
+    };
+
+    const projects = [
+      {
+        id: 'coursework-portfolio',
+        title: 'Coursework Portfolio',
+        tech: 'HTML',
+        icon: '🌷',
+        desc: 'A pastel portfolio that brings weekly web programming lessons and assignments together in one accessible place.',
+      },
+      {
+        id: 'weather-dashboard',
+        title: 'Seoul Weather Dashboard',
+        tech: 'JavaScript',
+        icon: '☁️',
+        desc: 'A weather dashboard that fetches current conditions and presents clear loading, success, and error states.',
+      },
+      {
+        id: 'book-search',
+        title: 'Book Search App',
+        tech: 'JavaScript',
+        icon: '📚',
+        desc: 'Search for books and explore results with a responsive interface powered by the Open Library API.',
+      },
+      {
+        id: 'student-profile-creator',
+        title: 'Student Profile Creator',
+        tech: 'JavaScript',
+        icon: '💌',
+        desc: 'A guided profile form with validation, a live preview, photo selection, and student details.',
+      },
+      {
+        id: 'student-directory',
+        title: 'Student Directory',
+        tech: 'React',
+        icon: '⚛️',
+        desc: 'A reusable React student directory composed from profile card components and props.',
+      },
+      {
+        id: 'bihe-project',
+        title: 'BiHE Group Website',
+        tech: 'HTML',
+        icon: '✨',
+        desc: 'A multi-page group project with shared styles and scripts, created as a final course showcase.',
+      },
+    ];
+
+    function Layout() {
+      const linkClass = ({ isActive }) => isActive ? 'nav-link active' : 'nav-link';
+
+      return (
+        <div className="site">
+          <nav className="navbar" aria-label="Portfolio">
+            <NavLink to="/" end className={linkClass}>Home</NavLink>
+            <NavLink to="/about" className={linkClass}>About</NavLink>
+            <NavLink to="/projects" className={linkClass}>Projects</NavLink>
+          </nav>
+          <main id="main-content" tabIndex="-1">
+            <Outlet />
+          </main>
+          <footer>
+            © 2026 {profile.name} · Web Programming K0126_002
+          </footer>
+        </div>
+      );
+    }
+
+    function Home() {
+      const technologyCount = new Set(projects.map(project => project.tech)).size;
+
+      return (
+        <section className="home-hero" aria-labelledby="home-title">
+          <p className="eyebrow">Computer Engineering · Gachon University</p>
+          <h1 id="home-title">Hi, I’m {profile.name}.</h1>
+          <p className="lead">
+            I build accessible, responsive web experiences and keep learning by making useful things for the web.
+          </p>
+          <ul className="stats" aria-label="Portfolio statistics">
+            <li className="stat"><strong>{projects.length}</strong><span>course projects</span></li>
+            <li className="stat"><strong>{technologyCount}</strong><span>technologies</span></li>
+            <li className="stat"><strong>2026</strong><span>web programming</span></li>
+          </ul>
+          <p className="section-note">Choose About to learn more, or browse Projects to explore each build.</p>
+        </section>
+      );
+    }
+
+    function About() {
+      return (
+        <section aria-labelledby="about-title">
+          <header className="page-heading">
+            <p className="eyebrow">A little about me</p>
+            <h1 id="about-title">About</h1>
+          </header>
+          <div className="about-grid">
+            <div className="portrait-wrap">
+              <img
+                className="portrait"
+                src="../../week11/Photo%20on%2011-16-26%20at%203.21%E2%80%AFPM%20%235.jpg"
+                alt={`Portrait of ${profile.name}`}
+                width="168"
+                height="168"
+              />
+            </div>
+            <div className="about-copy">
+              <p>{profile.bio}</p>
+              <section className="info-block" aria-labelledby="education-title">
+                <h2 id="education-title">Education</h2>
+                <ul className="education-list">
+                  {profile.education.map(item => <li key={item}>{item}</li>)}
+                </ul>
+              </section>
+              <section className="info-block" aria-labelledby="skills-title">
+                <h2 id="skills-title">Skills</h2>
+                <ul className="chips">
+                  {profile.skills.map(skill => <li className="chip" key={skill}>{skill}</li>)}
+                </ul>
+              </section>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function ProjectCard({ project }) {
+      return (
+        <Link to={`/projects/${project.id}`} className="project-card">
+          <span className="project-card-top">
+            <span className="project-icon" aria-hidden="true">{project.icon}</span>
+            <span className="tech-label">{project.tech}</span>
+          </span>
+          <strong>{project.title}</strong>
+          <small>{project.desc}</small>
+        </Link>
+      );
+    }
+
+    function Projects() {
+      const [tech, setTech] = React.useState('All');
+      const technologies = ['All', ...new Set(projects.map(project => project.tech))];
+      const shownProjects = projects.filter(project => tech === 'All' || project.tech === tech);
+
+      return (
+        <section aria-labelledby="projects-title">
+          <div className="projects-heading">
+            <header className="page-heading">
+              <p className="eyebrow">Selected coursework</p>
+              <h1 id="projects-title">Projects</h1>
+              <p className="lead">{shownProjects.length} of {projects.length} projects</p>
+            </header>
+            <div className="filter-group" role="group" aria-label="Filter by technology">
+              {technologies.map(item => (
+                <button
+                  className="filter-button"
+                  key={item}
+                  type="button"
+                  aria-pressed={tech === item}
+                  onClick={() => setTech(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="project-grid">
+            {shownProjects.map(project => <ProjectCard key={project.id} project={project} />)}
+          </div>
+        </section>
+      );
+    }
+
+    function ProjectDetail() {
+      const { id } = useParams();
+      const navigate = useNavigate();
+      const project = projects.find(item => item.id === id);
+
+      if (!project) {
+        return (
+          <section className="not-found-card">
+            <p className="eyebrow">Project not found</p>
+            <h1>No project called “{id}”.</h1>
+            <Link className="home-link" to="/projects">Browse all projects</Link>
+          </section>
+        );
+      }
+
+      return (
+        <article className="detail-card">
+          <button className="back-button" type="button" onClick={() => navigate(-1)}>
+            ← Back to projects
+          </button>
+          <p className="eyebrow">Project details</p>
+          <h1>{project.title}</h1>
+          <p>{project.desc}</p>
+          <span className="detail-tech">Built with {project.tech}</span>
+        </article>
+      );
+    }
+
+    function NotFound() {
+      return (
+        <section className="not-found-card" aria-labelledby="not-found-title">
+          <p className="not-found-number" aria-hidden="true">404</p>
+          <h1 id="not-found-title">This page wandered off.</h1>
+          <p className="lead">That portfolio address does not match a page. Head home and try another route.</p>
+          <Link className="home-link" to="/">Go to the home page</Link>
+        </section>
+      );
+    }
+
+    function BrowserBar() {
+      const location = useLocation();
+      const navigate = useNavigate();
+
+      return (
+        <div className="browser-bar" aria-label="Demo browser controls">
+          <div className="browser-controls">
+            <button className="browser-button" type="button" onClick={() => navigate(-1)} aria-label="Back">◀</button>
+            <button className="browser-button" type="button" onClick={() => navigate(1)} aria-label="Forward">▶</button>
+          </div>
+          <div className="address-bar" aria-live="polite">
+            <code>https://rai-portfolio.dev{location.pathname}</code>
+          </div>
+          <button className="try-bad-url" type="button" onClick={() => navigate('/oops')}>
+            Try a bad URL
+          </button>
+        </div>
+      );
+    }
+
+    function PortfolioApp() {
+      return (
+        <MemoryRouter>
+          <div className="app">
+            <BrowserBar />
+            <Routes>
+              <Route path="/" element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="about" element={<About />} />
+                <Route path="projects" element={<Projects />} />
+                <Route path="projects/:id" element={<ProjectDetail />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          </div>
+        </MemoryRouter>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<PortfolioApp />);
+  </script>
+</body>
+</html>

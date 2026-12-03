@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel Course Feedback ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg, #ffe4ef, #e6edff, #fff1d3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #66576f;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #fffafd;
+    border: 3px solid white;
+    border-radius: 28px;
+    padding: 38px;
+    box-shadow: 0 15px 40px #b9a4c533;
+}
+
+.decoration {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #b46e9d;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #9a8aa5;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 24px;
+}
+
+label, legend {
+    display: block;
+    font-size: 14px;
+    color: #826d91;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    border: 2px solid #eee3f5;
+    border-radius: 14px;
+    padding: 13px 15px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #66576f;
+    outline: none;
+    transition: .2s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #dba5cb;
+    box-shadow: 0 0 0 3px #fbe7f2;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #c1b6c9;
+}
+
+fieldset {
+    border: none;
+    margin-bottom: 24px;
+}
+
+fieldset legend {
+    margin-bottom: 13px;
+}
+
+.stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.stars input {
+    display: none;
+}
+
+.stars label {
+    font-size: 32px;
+    cursor: pointer;
+    color: #e7dce9;
+    transition: .2s;
+    margin: 0;
+}
+
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+    color: #ffc75e;
+    transform: scale(1.1);
+}
+
+.rating-hint {
+    color: #ad99b7;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topic {
+    background: #f5edff;
+    border: 2px solid #e9d9f5;
+    border-radius: 13px;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #806c94;
+    transition: .2s;
+    margin: 0;
+}
+
+.topic:has(input:checked) {
+    background: #fce3f0;
+    border-color: #e6a4c6;
+    color: #a65f88;
+}
+
+.topic input {
+    accent-color: #d68eb7;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 115px;
+    line-height: 1.6;
+}
+
+.counter {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #a797b0;
+    margin-top: 7px;
+}
+
+.error {
+    color: #df7595;
+    font-size: 12px;
+    margin-top: 6px;
+    min-height: 15px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(100deg, #f5a9cc, #bca9ed);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+    margin-top: 12px;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px #d6b6e555;
+}
+
+.submit-btn:disabled {
+    background: #e8dfea;
+    color: #a99eae;
+    cursor: not-allowed;
+}
+
+.notice {
+    text-align: center;
+    font-size: 12px;
+    color: #a797b0;
+    margin-top: 13px;
+}
+
+.footer {
+    text-align: center;
+    color: #b5a5be;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+.success {
+    text-align: center;
+    padding: 25px 5px;
+}
+
+.success-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.success h2 {
+    color: #c27fa8;
+    margin-bottom: 15px;
+}
+
+.success p {
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.again-btn {
+    background: #f4dced;
+    color: #9b6992;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 25px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 25px 19px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .stars label {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="feedbackPage">
+
+        <div class="decoration">🌷 ✨ ♡ ✨ 🌷</div>
+
+        <h1>Course Feedback Form</h1>
+
+        <p class="subtitle">
+            Your thoughts help us grow! Share your learning experience ♡
+        </p>
+
+        <form id="feedbackForm" novalidate>
+
+            <!-- STUDENT NAME -->
+            <div class="section">
+                <label for="name">Your Name 🌸 *</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                >
+
+                <p class="error" id="nameError"></p>
+            </div>
+
+            <!-- STUDENT ID -->
+            <div class="section">
+                <label for="studentId">Student ID 🎓 *</label>
+
+                <input
+                    type="text"
+                    id="studentId"
+                    inputmode="numeric"
+                    maxlength="8"
+                    placeholder="Enter your 8-digit student ID"
+                >
+
+                <p class="error" id="studentIdError"></p>
+            </div>
+
+            <!-- STAR RATING -->
+            <fieldset>
+                <legend>How would you rate this course? ⭐ *</legend>
+
+                <div class="stars">
+
+                    <input type="radio" name="rating"
+                    id="star5" value="5">
+                    <label for="star5" title="5 stars">★</label>
+
+                    <input type="radio" name="rating"
+                    id="star4" value="4">
+                    <label for="star4" title="4 stars">★</label>
+
+                    <input type="radio" name="rating"
+                    id="star3" value="3">
+                    <label for="star3" title="3 stars">★</label>
+
+                    <input type="radio" name="rating"
+                    id="star2" value="2">
+                    <label for="star2" title="2 stars">★</label>
+
+                    <input type="radio" name="rating"
+                    id="star1" value="1">
+                    <label for="star1" title="1 star">★</label>
+
+                </div>
+
+                <p class="rating-hint" id="ratingHint">
+                    Select your rating from 1 to 5 stars ♡
+                </p>
+
+                <p class="error" id="ratingError"></p>
+            </fieldset>
+
+            <!-- TOPICS -->
+            <fieldset>
+                <legend>Which topics did you enjoy learning? 📚</legend>
+
+                <div class="topics">
+
+                    <label class="topic">
+                        <input type="checkbox" value="HTML">
+                        HTML
+                    </label>
+
+                    <label class="topic">
+                        <input type="checkbox" value="CSS">
+                        CSS
+                    </label>
+
+                    <label class="topic">
+                        <input type="checkbox" value="JavaScript">
+                        JavaScript
+                    </label>
+
+                    <label class="topic">
+                        <input type="checkbox" value="Git">
+                        Git
+                    </label>
+
+                    <label class="topic">
+                        <input type="checkbox" value="React">
+                        React
+                    </label>
+
+                </div>
+            </fieldset>
+
+            <!-- COMMENTS -->
+            <div class="section">
+
+                <label for="comments">
+                    Additional Comments 💌
+                </label>
+
+                <textarea
+                    id="comments"
+                    maxlength="300"
+                    placeholder="Tell us what you liked or what we could improve..."
+                ></textarea>
+
+                <div class="counter">
+                    <span>We appreciate your feedback!</span>
+                    <span id="charCount">0 / 300</span>
+                </div>
+
+                <p class="error" id="commentsError"></p>
+
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                Submit My Feedback ♡
+            </button>
+
+            <p class="notice" id="notice">
+                Please fill in your name, student ID and rating to continue.
+            </p>
+
+        </form>
+
+        <p class="footer">
+            Made with love and a little bit of magic ♡
+        </p>
+
+    </div>
+
+    <!-- THANK YOU SCREEN -->
+    <div id="successPage" class="success hidden">
+
+        <div class="success-icon">🎀💗🌸</div>
+
+        <h2>Thank You!</h2>
+
+        <p id="thankYouMessage"></p>
+
+        <p>
+            Your feedback means a lot to us.
+            Keep learning and keep shining! ✨
+        </p>
+
+        <button class="again-btn" onclick="resetForm()">
+            Give More Feedback ♡
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// Store all form data
+const EMPTY = {
+    name: "",
+    studentId: "",
+    rating: "",
+    topics: [],
+    comments: ""
+};
+
+let form = {...EMPTY};
+
+const nameInput = document.getElementById("name");
+const idInput = document.getElementById("studentId");
+const commentsInput = document.getElementById("comments");
+const submitBtn = document.getElementById("submitBtn");
+
+const MAX_COMMENT = 300;
+
+// GET CURRENT FORM VALUES
+function getFormData() {
+
+    return {
+        name: nameInput.value.trim(),
+        studentId: idInput.value.trim(),
+
+        rating: document.querySelector(
+            'input[name="rating"]:checked'
+        )?.value || "",
+
+        topics: [...document.querySelectorAll(
+            '.topics input:checked'
+        )].map(input => input.value),
+
+        comments: commentsInput.value
+    };
+}
+
+// VALIDATION
+function validate(data) {
+
+    const errors = {};
+
+    if (!data.name) {
+        errors.name = "Please enter your name.";
+    }
+
+    if (!/^\d{8}$/.test(data.studentId)) {
+        errors.studentId =
+            "Student ID must contain exactly 8 digits.";
+    }
+
+    if (!data.rating) {
+        errors.rating = "Please select a star rating.";
+    }
+
+    if (data.comments.length > MAX_COMMENT) {
+        errors.comments =
+            "Comments must be 300 characters or fewer.";
+    }
+
+    return errors;
+}
+
+// DISPLAY ERRORS
+function displayErrors(errors) {
+
+    document.getElementById("nameError").textContent =
+        errors.name || "";
+
+    document.getElementById("studentIdError").textContent =
+        errors.studentId || "";
+
+    document.getElementById("ratingError").textContent =
+        errors.rating || "";
+
+    document.getElementById("commentsError").textContent =
+        errors.comments || "";
+}
+
+// UPDATE SUBMIT BUTTON
+function updateButton() {
+
+    form = getFormData();
+
+    const errors = validate(form);
+
+    const requiredEmpty =
+        !form.name ||
+        !form.studentId ||
+        !form.rating;
+
+    submitBtn.disabled =
+        requiredEmpty || Object.keys(errors).length > 0;
+
+    document.getElementById("notice").textContent =
+        submitBtn.disabled
+        ? "Please complete all required fields correctly ♡"
+        : "Everything looks good! You're ready to submit ✨";
+}
+
+// INPUT EVENTS
+nameInput.addEventListener("input", () => {
+    document.getElementById("nameError").textContent = "";
+    updateButton();
+});
+
+idInput.addEventListener("input", () => {
+
+    // Allow digits only
+    idInput.value = idInput.value.replace(/\D/g, "");
+
+    document.getElementById("studentIdError").textContent = "";
+    updateButton();
+});
+
+// STAR RATING EVENTS
+document.querySelectorAll('input[name="rating"]').forEach(star => {
+
+    star.addEventListener("change", () => {
+
+        document.getElementById("ratingError").textContent = "";
+
+        const rating = Number(star.value);
+
+        const messages = {
+            1: "Needs improvement 💭",
+            2: "Could be better 🌱",
+            3: "It was okay 🌼",
+            4: "Really good! 💗",
+            5: "Absolutely amazing! ✨"
+        };
+
+        document.getElementById("ratingHint").textContent =
+            messages[rating];
+
+        updateButton();
+    });
+
+});
+
+// TOPIC CHECKBOX EVENTS
+document.querySelectorAll(".topics input").forEach(topic => {
+    topic.addEventListener("change", updateButton);
+});
+
+// LIVE CHARACTER COUNTER
+commentsInput.addEventListener("input", () => {
+
+    const count = commentsInput.value.length;
+
+    document.getElementById("charCount").textContent =
+        `${count} / ${MAX_COMMENT}`;
+
+    document.getElementById("charCount").style.color =
+        count >= 270 ? "#df7595" : "#a797b0";
+
+    updateButton();
+});
+
+// SUBMIT FORM
+document.getElementById("feedbackForm").addEventListener(
+    "submit", function(event) {
+
+        event.preventDefault();
+
+        form = getFormData();
+
+        const errors = validate(form);
+
+        displayErrors(errors);
+
+        if (Object.keys(errors).length > 0) {
+            updateButton();
+            return;
+        }
+
+        // Display submitted information in console
+        console.log("Course Feedback:", form);
+
+        // Show personalized thank-you message
+        document.getElementById("thankYouMessage").textContent =
+            `Thank you, ${form.name}! Your feedback has been received successfully. ♡`;
+
+        document.getElementById("feedbackPage").classList.add("hidden");
+
+        document.getElementById("successPage").classList.remove("hidden");
+    }
+);
+
+// RESET FORM
+function resetForm() {
+
+    document.getElementById("feedbackForm").reset();
+
+    form = {...EMPTY};
+
+    document.querySelectorAll(".error").forEach(error => {
+        error.textContent = "";
+    });
+
+    document.getElementById("charCount").textContent = "0 / 300";
+
+    document.getElementById("ratingHint").textContent =
+        "Select your rating from 1 to 5 stars ♡";
+
+    document.getElementById("feedbackPage").classList.remove("hidden");
+
+    document.getElementById("successPage").classList.add("hidden");
+
+    updateButton();
+}
+
+// INITIALIZE
+updateButton();
+
+</script>
+
+</body>
+</html>
