@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Effects Lifecycle Lab | Swonu Rai</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, #ffe1ed 0, transparent 24rem),
+        radial-gradient(circle at 92% 18%, #e5dcff 0, transparent 26rem),
+        radial-gradient(circle at 80% 92%, #dff8fa 0, transparent 23rem),
+        #fff9fc;
+      color: #51445f;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      max-width: 850px;
+      margin: 0 auto 30px;
+      padding: 28px 22px;
+      border: 2px solid #fff;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 24px rgba(132, 101, 166, 0.1);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      color: #8d477e;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.2;
+    }
+
+    header p {
+      margin: 0;
+      color: #82728f;
+      font-size: 15px;
+    }
+
+    .student-tag {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 7px 15px;
+      border: 1px solid #eadcf7;
+      border-radius: 999px;
+      color: #60457e;
+      background: #f4efff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #eadcf7;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(132, 101, 166, 0.09);
+    }
+
+    .card h2 {
+      color: #9869bf;
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .description {
+      color: #796d86;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .info {
+      background: #f6efff;
+      border-left: 5px solid #bd91e2;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .pink {
+      background: #fff0f5;
+      border-left-color: #f29ab9;
+    }
+
+    .blue {
+      background: #edf7ff;
+      border-left-color: #88c6ed;
+    }
+
+    .yellow {
+      background: #fff9e7;
+      border-left-color: #edc86e;
+    }
+
+    .purple {
+      background: #f4efff;
+      border-left-color: #b49ae8;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 17px;
+      margin: 5px 5px 5px 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #554463;
+      background: #e9d9ff;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.97);
+    }
+
+    .pink-btn {
+      background: #ffd9e7;
+    }
+
+    .blue-btn {
+      background: #d8efff;
+    }
+
+    .yellow-btn {
+      background: #fff0bd;
+    }
+
+    .purple-btn {
+      background: #e5d9ff;
+    }
+
+    .result {
+      background: #faf7ff;
+      border: 1px solid #eadcf7;
+      border-radius: 13px;
+      padding: 14px;
+      margin-top: 14px;
+      min-height: 48px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #eee5ff;
+      color: #8154aa;
+      margin-bottom: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .mini-card {
+      background: #fff5fa;
+      border: 1px solid #f5d7e6;
+      padding: 14px;
+      border-radius: 15px;
+    }
+
+    .mini-card:nth-child(2) {
+      background: #f1f8ff;
+      border-color: #d5eafa;
+    }
+
+    .mini-card:nth-child(3) {
+      background: #fff9e9;
+      border-color: #f3e5bd;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #8e68ae;
+    }
+
+    .effect-summary {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-top: 12px;
+      color: #82728f;
+      font-size: 12px;
+    }
+
+    .number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #a16fc4;
+    }
+
+    .log-item {
+      padding: 8px 11px;
+      background: #fff;
+      border: 1px solid #eadcf7;
+      border-radius: 9px;
+      margin: 7px 0;
+      font-size: 13px;
+    }
+
+    .success {
+      color: #398c70;
+      font-weight: bold;
+    }
+
+    .warning {
+      color: #c17a43;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9a89a7;
+      padding: 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 18px 10px;
+      }
+
+      .card {
+        padding: 17px;
+      }
+
+      header h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    function App() {
+      // Exercise 1: Dependency patterns
+      const [count, setCount] = useState(0);
+      const mountEffectRuns = useRef(0);
+      const countEffectRuns = useRef(0);
+      const lastEffectCount = useRef(null);
+
+      useEffect(() => {
+        mountEffectRuns.current += 1;
+        console.log("Exercise 1: Component mounted");
+      }, []);
+
+      useEffect(() => {
+        countEffectRuns.current += 1;
+        lastEffectCount.current = count;
+        console.log("Exercise 1: Count changed to", count);
+      }, [count]);
+
+      const renderCount = useRef(0);
+
+      useEffect(() => {
+        renderCount.current += 1;
+        console.log(
+          "Exercise 1: Effect ran after render number",
+          renderCount.current
+        );
+      });
+
+      const visibleMountRuns = Math.max(1, mountEffectRuns.current);
+      const visibleCountRuns =
+        countEffectRuns.current +
+        (lastEffectCount.current === count ? 0 : 1);
+      const visibleRenderRuns = renderCount.current + 1;
+
+      // Exercise 2: Timer lifecycle
+      const [running, setRunning] = useState(false);
+      const [seconds, setSeconds] = useState(0);
+
+      useEffect(() => {
+        if (!running) return;
+
+        const interval = setInterval(() => {
+          setSeconds(previous => previous + 1);
+        }, 1000);
+
+        console.log("Timer started");
+
+        return () => {
+          clearInterval(interval);
+          console.log("Timer cleaned up");
+        };
+      }, [running]);
+
+      // Exercise 3: Race conditions
+      const [results, setResults] = useState([]);
+      const [loading, setLoading] = useState(false);
+      const [mode, setMode] = useState("");
+      const requestRef = useRef(0);
+      const timersRef = useRef([]);
+
+      function clearPendingTimers() {
+        timersRef.current.forEach(timer => clearTimeout(timer));
+        timersRef.current = [];
+      }
+
+      function runRequests(safe) {
+        // Cancel timers from any previous run.
+        clearPendingTimers();
+
+        // Give this run a unique ID.
+        const currentRequest = ++requestRef.current;
+
+        setResults([]);
+        setLoading(true);
+        setMode(safe ? "safe" : "unsafe");
+
+        const requests = [
+          {
+            name: "Request A",
+            value: "Older result",
+            delay: 1800
+          },
+          {
+            name: "Request B",
+            value: "Newer result",
+            delay: 600
+          }
+        ];
+
+        // Request B is the latest request.
+        const latestRequest = 2;
+
+        requests.forEach((request, index) => {
+          const requestNumber = index + 1;
+
+          const timer = setTimeout(() => {
+            // Ignore results from an older run.
+            if (currentRequest !== requestRef.current) {
+              return;
+            }
+
+            // In safe mode, ignore outdated requests.
+            if (safe && requestNumber !== latestRequest) {
+              console.log("Ignored outdated request:", request.name);
+              return;
+            }
+
+            setResults(previous => {
+              if (safe) {
+                return [request];
+              }
+
+              return [...previous, request];
+            });
+
+            console.log("Completed:", request.name);
+
+            if (safe) {
+              setLoading(false);
+            } else if (requestNumber === 1) {
+              // Both requests have now completed because B
+              // has already completed before A.
+              setLoading(false);
+            }
+          }, request.delay);
+
+          timersRef.current.push(timer);
+        });
+      }
+
+      function resetRequests() {
+        clearPendingTimers();
+
+        // Invalidate any callbacks that may still be pending.
+        requestRef.current += 1;
+
+        setResults([]);
+        setLoading(false);
+        setMode("");
+      }
+
+      useEffect(() => {
+        return () => {
+          clearPendingTimers();
+          requestRef.current += 1;
+        };
+      }, []);
+
+      // Exercise 4: Derived state
+      const [firstName, setFirstName] = useState("Swonu");
+      const [lastName, setLastName] = useState("Rai");
+
+      const fullName = `${firstName} ${lastName}`;
+
+      // Exercise 5: Infinite loop prevention
+      const [trigger, setTrigger] = useState(0);
+      const [message, setMessage] = useState("Click the button to test.");
+      const hasUpdated = useRef(false);
+
+      useEffect(() => {
+        if (trigger === 0) return;
+
+        if (!hasUpdated.current) {
+          hasUpdated.current = true;
+          setMessage("Effect ran once. Further updates are blocked!");
+          console.log("Guarded effect updated state once.");
+        }
+      }, [trigger]);
+
+      function testInfiniteLoop() {
+        hasUpdated.current = false;
+        setMessage("Testing the guarded effect...");
+        setTrigger(previous => previous + 1);
+      }
+
+      function resetInfiniteLoop() {
+        hasUpdated.current = false;
+        setTrigger(0);
+        setMessage("Click the button to test.");
+      }
+
+      return (
+        <div className="container">
+          <header>
+            <h1>🌸 Effects Lifecycle Lab 🌸</h1>
+            <p>Explore React effects through five interactive experiments.</p>
+            <span className="student-tag">Swonu Rai · Week 12.2</span>
+          </header>
+
+          {/* EXERCISE 1 */}
+          <section className="card">
+            <h2>🌷 Exercise 1: Dependency Patterns</h2>
+
+            <p className="description">
+              The useEffect hook can run at different times depending on
+              its dependency array. Change the count and watch the effect
+              totals update; detailed messages are also logged in the console.
+            </p>
+
+            <div className="grid">
+              <div className="mini-card">
+                <strong>Empty dependency []</strong>
+                <p>Runs only when the component mounts.</p>
+                <div className="effect-summary">
+                  <span className="number">{visibleMountRuns}</span>
+                  <span>effect executions</span>
+                </div>
+              </div>
+
+              <div className="mini-card">
+                <strong>[count]</strong>
+                <p>Runs on mount and when the count changes.</p>
+                <div className="effect-summary">
+                  <span className="number">{visibleCountRuns}</span>
+                  <span>effect executions</span>
+                </div>
+              </div>
+
+              <div className="mini-card">
+                <strong>No dependency array</strong>
+                <p>Runs after every render.</p>
+                <div className="effect-summary">
+                  <span className="number">{visibleRenderRuns}</span>
+                  <span>effect executions</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="info purple">
+              <strong>Current count:</strong>
+              <span className="number"> {count}</span>
+            </div>
+
+            <button
+              className="pink-btn"
+              onClick={() => setCount(previous => previous + 1)}
+            >
+              Increase Count +
+            </button>
+
+            <button
+              className="blue-btn"
+              onClick={() => setCount(0)}
+            >
+              Reset Count
+            </button>
+
+            <div className="result">
+              <strong>What to observe:</strong>
+              <ul>
+                <li>The empty dependency effect runs on mounting.</li>
+                <li>The count effect runs when count changes.</li>
+                <li>The no-dependency effect runs after every render.</li>
+              </ul>
+              <span className="status">Check browser console</span>
+            </div>
+          </section>
+
+          {/* EXERCISE 2 */}
+          <section className="card">
+            <h2>⏱️ Exercise 2: Timer Lifecycle</h2>
+
+            <p className="description">
+              This timer demonstrates how useEffect starts an interval
+              and cleans it up when the timer stops.
+            </p>
+
+            <div className="info blue">
+              <span className="status">
+                {running ? "TIMER RUNNING" : "TIMER STOPPED"}
+              </span>
+
+              <div className="number">
+                {String(Math.floor(seconds / 60)).padStart(2, "0")}:
+                {String(seconds % 60).padStart(2, "0")}
+              </div>
+            </div>
+
+            <button
+              className="pink-btn"
+              onClick={() => setRunning(true)}
+              disabled={running}
+            >
+              Start
+            </button>
+
+            <button
+              className="yellow-btn"
+              onClick={() => setRunning(false)}
+              disabled={!running}
+            >
+              Stop
+            </button>
+
+            <button
+              className="blue-btn"
+              onClick={() => {
+                setRunning(false);
+                setSeconds(0);
+              }}
+            >
+              Reset
+            </button>
+
+            <div className="result">
+              <strong>Important concept:</strong>
+              <p>
+                When the timer starts, useEffect creates an interval.
+                When the timer stops, the cleanup function clears it.
+              </p>
+              <span className="success">
+                ✓ No unnecessary intervals are left running.
+              </span>
+            </div>
+          </section>
+
+          {/* EXERCISE 3 */}
+          <section className="card">
+            <h2>💌 Exercise 3: Race Conditions</h2>
+
+            <p className="description">
+              Two requests are sent. Request A takes 1.8 seconds, while
+              Request B takes only 0.6 seconds. This demonstrates how
+              an older request can finish after a newer one.
+            </p>
+
+            <div className="info yellow">
+              <strong>Request A:</strong> Older result · 1.8 seconds
+              <br />
+              <strong>Request B:</strong> Newer result · 0.6 seconds
+            </div>
+
+            <button
+              className="pink-btn"
+              onClick={() => runRequests(false)}
+            >
+              Run Unsafe Version
+            </button>
+
+            <button
+              className="purple-btn"
+              onClick={() => runRequests(true)}
+            >
+              Run Safe Version
+            </button>
+
+            <button
+              className="blue-btn"
+              onClick={resetRequests}
+            >
+              Reset
+            </button>
+
+            <div className="result">
+              <span className="status">
+                {mode === "safe"
+                  ? "SAFE MODE"
+                  : mode === "unsafe"
+                  ? "UNSAFE MODE"
+                  : "WAITING"}
+              </span>
+
+              {loading && <p>⏳ Waiting for requests...</p>}
+
+              {!loading && results.length === 0 && (
+                <p>No results yet. Choose a version above.</p>
+              )}
+
+              {results.map((item, index) => (
+                <div className="log-item" key={item.name}>
+                  <strong>{item.name}:</strong> {item.value}
+                </div>
+              ))}
+
+              {mode === "unsafe" && !loading && results.length === 2 && (
+                <p className="warning">
+                  ⚠️ Both requests updated the results. The older
+                  request finished last.
+                </p>
+              )}
+
+              {mode === "safe" && !loading && results.length === 1 && (
+                <p className="success">
+                  ✓ Only the latest request was allowed to update the results.
+                </p>
+              )}
+            </div>
+
+            <div className="info pink">
+              <strong>Why is safe mode better?</strong>
+              <br />
+              It ignores outdated responses so that an older request
+              cannot overwrite the latest result.
+            </div>
+          </section>
+
+          {/* EXERCISE 4 */}
+          <section className="card">
+            <h2>🍓 Exercise 4: Derived State</h2>
+
+            <p className="description">
+              Derived state is a value calculated from existing state.
+              We do not need another useState variable to store the full name.
+            </p>
+
+            <div className="grid">
+              <div className="mini-card">
+                <strong>First Name</strong>
+                <input
+                  value={firstName}
+                  onChange={event => setFirstName(event.target.value)}
+                  placeholder="Enter first name"
+                />
+              </div>
+
+              <div className="mini-card">
+                <strong>Last Name</strong>
+                <input
+                  value={lastName}
+                  onChange={event => setLastName(event.target.value)}
+                  placeholder="Enter last name"
+                />
+              </div>
+            </div>
+
+            <style>
+              {`
+                .mini-card input {
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid #dfcce9;
+                  border-radius: 10px;
+                  font-family: inherit;
+                  font-size: 14px;
+                  margin-top: 7px;
+                  color: #51445f;
+                  background: white;
+                }
+              `}
+            </style>
+
+            <div className="result">
+              <strong>Full Name:</strong>
+              <div className="number">{fullName.trim() || "—"}</div>
+            </div>
+
+            <div className="info purple">
+              <strong>Remember:</strong>
+              We calculate fullName directly from firstName and lastName.
+              This avoids storing duplicate state and keeps the displayed
+              name synchronized automatically.
+            </div>
+          </section>
+
+          {/* EXERCISE 5 */}
+          <section className="card">
+            <h2>🦋 Exercise 5: Preventing Infinite Loops</h2>
+
+            <p className="description">
+              Updating state inside useEffect can cause repeated renders.
+              A guard condition can prevent an unwanted repeated update.
+            </p>
+
+            <div className="info blue">
+              <strong>Current status:</strong>
+              <p>{message}</p>
+            </div>
+
+            <button
+              className="pink-btn"
+              onClick={testInfiniteLoop}
+            >
+              Test Guarded Effect
+            </button>
+
+            <button
+              className="blue-btn"
+              onClick={resetInfiniteLoop}
+            >
+              Reset Test
+            </button>
+
+            <div className="result">
+              <strong>How does it work?</strong>
+              <ol>
+                <li>Click the test button.</li>
+                <li>The trigger state changes.</li>
+                <li>The effect runs and checks the guard.</li>
+                <li>The guard allows one state update.</li>
+                <li>Further updates are prevented.</li>
+              </ol>
+
+              <span className="success">
+                ✓ The effect does not create an infinite update loop.
+              </span>
+            </div>
+          </section>
+
+          <div className="footer">
+            Made with 💜 · React Week 12.2 Practice
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>

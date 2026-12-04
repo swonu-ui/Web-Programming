@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo 01 - useEffect Syntax</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    font-family: "Comic Sans MS", sans-serif;
+    background: #f8f1ff;
+    color: #49375d;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    color: #7951a8;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #88769b;
+    line-height: 1.7;
+}
+
+.card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 22px;
+    box-shadow: 0 5px 20px rgba(110, 75, 140, 0.09);
+}
+
+h2 {
+    color: #7951a8;
+    font-size: 19px;
+}
+
+button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.97);
+}
+
+.mount-btn {
+    background: #d9c1f4;
+    color: #49375d;
+}
+
+.component {
+    margin-top: 22px;
+    padding: 25px;
+    background: #f5efff;
+    border: 2px dashed #c6a9e8;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: #e4f5e9;
+    color: #39845b;
+    font-size: 13px;
+}
+
+.unmounted {
+    background: #fff0f2;
+    color: #c45b70;
+}
+
+.console {
+    background: #292536;
+    color: #e9e0f5;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 180px;
+    font-family: monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.console-title {
+    color: #d5b7ff;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.log {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.render-log {
+    color: #a9e8b9;
+}
+
+.cleanup-log {
+    color: #ffb6c5;
+}
+
+.clear-btn {
+    background: #f5dce7;
+    color: #9a5575;
+    padding: 8px 15px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.code {
+    background: #f5f0fa;
+    padding: 18px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #604b79;
+}
+
+ul {
+    line-height: 2;
+    padding-left: 22px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌸 Demo 01 · useEffect Syntax</h1>
+    <p class="subtitle">
+        Learn how React useEffect works through component
+        mounting and cleanup.
+        Press the button and watch the console!
+    </p>
+
+    <div id="root"></div>
+</div>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+// Logs are stored in the parent component
+function MyComponent({ addLog }) {
+
+    const [data, setData] = useState(null);
+
+    useEffect(() => {
+
+        // Runs after the component mounts
+        addLog(
+            "Component rendered!",
+            "render"
+        );
+
+        console.log("Component rendered!");
+
+        // Cleanup function
+        return () => {
+            addLog(
+                "Cleanup before next run or unmount",
+                "cleanup"
+            );
+
+            console.log(
+                "Cleanup before next run or unmount"
+            );
+        };
+
+    }, []);
+
+    return (
+        <div className="component">
+            <span className="status">
+                ● Component is Mounted
+            </span>
+
+            <h2>MyComponent is running! ✨</h2>
+
+            <p>Data: {JSON.stringify(data)}</p>
+
+            <p>
+                The useEffect hook has successfully executed.
+            </p>
+        </div>
+    );
+}
+
+// Main Demo component
+function Demo() {
+
+    const [shown, setShown] = useState(true);
+    const [logs, setLogs] = useState([]);
+
+    function addLog(message, type) {
+        const time = new Date().toLocaleTimeString();
+
+        setLogs(previous => [
+            ...previous,
+            {
+                message,
+                type,
+                time,
+                id: Date.now() + Math.random()
+            }
+        ]);
+    }
+
+    function toggleComponent() {
+        setShown(previous => !previous);
+    }
+
+    function clearConsole() {
+        setLogs([]);
+    }
+
+    return (
+        <>
+            <div className="card">
+                <h2>1. Interactive Demo</h2>
+
+                <p>
+                    Click the button to mount or unmount
+                    the React component.
+                </p>
+
+                <button
+                    className="mount-btn"
+                    onClick={toggleComponent}
+                >
+                    {shown ? "Unmount Component" : "Mount Component"}
+                </button>
+
+                {shown ? (
+                    <MyComponent addLog={addLog} />
+                ) : (
+                    <div className="component">
+                        <span className="status unmounted">
+                            ● Component is Unmounted
+                        </span>
+
+                        <h2>Component is not visible</h2>
+
+                        <p>
+                            Click Mount Component to display it again.
+                        </p>
+                    </div>
+                )}
+            </div>
+
+            <div className="card">
+                <h2>2. Console Output</h2>
+
+                <p>
+                    Observe the messages generated by useEffect().
+                </p>
+
+                <div className="console">
+                    <div className="console-title">
+                        ● Console
+                    </div>
+
+                    {logs.length === 0 ? (
+                        <p style={{color:"#aaa"}}>
+                            Waiting for component activity...
+                        </p>
+                    ) : (
+                        logs.map(log => (
+                            <div
+                                className={
+                                    "log " +
+                                    (log.type === "render"
+                                        ? "render-log"
+                                        : "cleanup-log")
+                                }
+                                key={log.id}
+                            >
+                                [{log.time}] {log.message}
+                            </div>
+                        ))
+                    )}
+                </div>
+
+                <button
+                    className="clear-btn"
+                    onClick={clearConsole}
+                >
+                    Clear Console
+                </button>
+            </div>
+
+            <div className="card">
+                <h2>3. React Code</h2>
+
+                <pre className="code">
+{`useEffect(() => {
+    console.log('Component rendered!');
+
+    return () => {
+        console.log(
+          'Cleanup before next run or unmount'
+        );
+    };
+}, []);`}
+                </pre>
+            </div>
+
+            <div className="card">
+                <h2>4. Key Concepts 💡</h2>
+
+                <ul>
+                    <li>
+                        <b>useEffect:</b> Runs after rendering.
+                    </li>
+                    <li>
+                        <b>Mount:</b> Component appears on screen.
+                    </li>
+                    <li>
+                        <b>Unmount:</b> Component disappears.
+                    </li>
+                    <li>
+                        <b>Cleanup:</b> Runs before the effect
+                        is removed or executed again.
+                    </li>
+                    <li>
+                        <b>Empty dependency array []:</b>
+                        Runs the effect once per mount.
+                    </li>
+                </ul>
+            </div>
+        </>
+    );
+}
+
+ReactDOM.createRoot(
+    document.getElementById("root")
+).render(<Demo />);
+</script>
+
+</body>
+</html>

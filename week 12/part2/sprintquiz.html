@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff9fc" />
+  <title>Friday Sprint Quiz | Swonu Rai</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 30px 16px;
+      color: #51445f;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, #ffe1ed 0, transparent 24rem),
+        radial-gradient(circle at 92% 18%, #e5dcff 0, transparent 26rem),
+        radial-gradient(circle at 80% 92%, #dff8fa 0, transparent 23rem),
+        #fff9fc;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100%, 900px);
+      margin: 0 auto;
+    }
+
+    .hero,
+    .panel {
+      border: 2px solid #fff;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 24px rgba(132, 101, 166, 0.1);
+    }
+
+    .hero {
+      margin-bottom: 22px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #9869bf;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #8d477e;
+      font-size: clamp(27px, 5vw, 38px);
+      line-height: 1.2;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 12px auto 0;
+      color: #82728f;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .student-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 7px 15px;
+      border: 1px solid #eadcf7;
+      border-radius: 999px;
+      color: #60457e;
+      background: #f4efff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .panel {
+      margin-bottom: 22px;
+      padding: clamp(18px, 4vw, 28px);
+    }
+
+    .panel-heading {
+      margin: 0;
+      color: #9869bf;
+      font-size: 22px;
+    }
+
+    .panel-copy {
+      margin: 8px 0 18px;
+      color: #796d86;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 20px;
+      color: #796d86;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .progress-track {
+      height: 10px;
+      flex: 1;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f1eafa;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f29ab9, #bd91e2);
+      transition: width 180ms ease;
+    }
+
+    .question-card {
+      min-width: 0;
+      margin: 0 0 15px;
+      padding: 16px;
+      border: 1px solid #eadcf7;
+      border-radius: 16px;
+      background: #fffaff;
+    }
+
+    .question-card legend {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 0;
+      color: #554463;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.55;
+    }
+
+    .question-number {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      place-items: center;
+      border-radius: 10px;
+      color: #8154aa;
+      background: #eee5ff;
+      font-size: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #eee5f2;
+      border-radius: 11px;
+      color: #6d6079;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.5;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .option:hover {
+      border-color: #c9a9df;
+      background: #fcf8ff;
+    }
+
+    .option input {
+      flex: 0 0 auto;
+      margin: 3px 0 0;
+      accent-color: #a16fc4;
+    }
+
+    .option.selected {
+      border-color: #bd91e2;
+      background: #f6efff;
+    }
+
+    .option.correct-answer {
+      border-color: #9ccbb3;
+      background: #f0faf4;
+    }
+
+    .option.incorrect-answer {
+      border-color: #e7a4b2;
+      background: #fff2f4;
+    }
+
+    .feedback,
+    .notice,
+    .score-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .feedback.correct {
+      color: #34775b;
+      background: #edf8f1;
+    }
+
+    .feedback.incorrect {
+      color: #97556c;
+      background: #fff0f4;
+    }
+
+    .notice {
+      margin: 0 0 12px;
+      color: #875a31;
+      background: #fff8e7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .button {
+      min-height: 42px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 12px;
+      color: #554463;
+      background: #e9d9ff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: transform 150ms ease, filter 150ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.97);
+    }
+
+    .button:focus-visible,
+    .concept-option:focus-visible {
+      outline: 3px solid #a16fc4;
+      outline-offset: 3px;
+    }
+
+    .button.secondary {
+      background: #d8efff;
+    }
+
+    .score-card {
+      border: 1px solid #eadcf7;
+      color: #60457e;
+      background: linear-gradient(135deg, #fff5fa, #f4efff);
+    }
+
+    .score-card h3 {
+      margin: 0 0 4px;
+      color: #8d477e;
+      font-size: 21px;
+    }
+
+    .score-card p {
+      margin: 4px 0 0;
+    }
+
+    .concept-progress {
+      margin: 0 0 16px;
+      color: #82728f;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .concept-card {
+      margin-bottom: 13px;
+      padding: 16px;
+      border: 1px solid #eadcf7;
+      border-radius: 16px;
+      background: #fffaff;
+    }
+
+    .concept-card h3 {
+      margin: 0 0 7px;
+      color: #8e68ae;
+      font-size: 15px;
+    }
+
+    .concept-question {
+      margin: 0 0 12px;
+      color: #554463;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #8154aa;
+      background: #f4efff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+    }
+
+    .concept-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .concept-option {
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #eadcf7;
+      border-radius: 11px;
+      color: #6d6079;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: left;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .concept-option:hover,
+    .concept-option.selected {
+      border-color: #bd91e2;
+      background: #f6efff;
+    }
+
+    .concept-option.correct-answer {
+      border-color: #9ccbb3;
+      background: #f0faf4;
+    }
+
+    .concept-option.incorrect-answer {
+      border-color: #e7a4b2;
+      background: #fff2f4;
+    }
+
+    .concept-feedback {
+      margin: 11px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .concept-feedback.correct {
+      color: #34775b;
+      background: #edf8f1;
+    }
+
+    .concept-feedback.incorrect {
+      color: #97556c;
+      background: #fff0f4;
+    }
+
+    footer {
+      padding: 5px 12px 15px;
+      color: #9a89a7;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 18px 11px;
+      }
+
+      .hero {
+        padding: 24px 16px;
+      }
+
+      .question-card,
+      .concept-card {
+        padding: 13px;
+      }
+
+      .progress-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .progress-track {
+        width: 100%;
+        flex: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Web Programming · Friday Lab</p>
+      <h1>🌸 Friday Sprint Quiz 🌸</h1>
+      <p class="hero-copy">Practice React effects with a 12-question quiz, then review eight quick concept checks.</p>
+      <span class="student-tag">Swonu Rai · Week 12.2</span>
+    </header>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 class="panel-heading" id="quiz-title">✨ Sprint Quiz · 12 questions</h2>
+      <p class="panel-copy">Choose one answer for every question. Submit when you're ready to see your score and explanations.</p>
+      <div class="progress-row">
+        <span id="answeredCount">0 of 12 answered</span>
+        <div class="progress-track" role="progressbar" aria-label="Quiz completion" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <form id="quizForm" novalidate>
+        <div id="questions"></div>
+        <p class="notice" id="quizNotice" role="alert" hidden>Please answer every question before submitting.</p>
+        <div class="actions">
+          <button class="button" type="submit">Check my answers</button>
+          <button class="button secondary" type="button" id="resetQuiz">Reset quiz</button>
+        </div>
+      </form>
+      <div class="score-card" id="scoreCard" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="panel" aria-labelledby="concept-title">
+      <h2 class="panel-heading" id="concept-title">🪻 Lecture concepts · 8 quick checks</h2>
+      <p class="panel-copy">Pick an answer to see whether it’s right and read a short explanation. You can change your choice at any time.</p>
+      <p class="concept-progress" id="conceptProgress">0 of 8 checked</p>
+      <div id="concepts"></div>
+      <div class="actions">
+        <button class="button secondary" type="button" id="resetConcepts">Reset concept checks</button>
+      </div>
+    </section>
+  </main>
+  <footer>Made with 💜 · React Week 12.2 Practice</footer>
+
+  <script>
+    const questions = [
+      {
+        prompt: "A component calls useEffect with an empty dependency list. When does its callback first run?",
+        choices: [
+          "Before the initial render is painted",
+          "After the component's first committed render",
+          "After every state update",
+          "Only when the component is removed"
+        ],
+        answer: 1,
+        explanation: "With no reactive dependencies, React sets up this effect after the initial commit rather than after later state or prop changes."
+      },
+      {
+        prompt: "How does React use values listed as an effect's dependencies?",
+        choices: [
+          "It treats them as the component's default props",
+          "It compares them between renders and re-runs the effect when one changes",
+          "It stores them in the browser's local storage",
+          "It delays the component's first render"
+        ],
+        answer: 1,
+        explanation: "React checks dependency values between commits and re-synchronizes the effect when a listed value changes."
+      },
+      {
+        prompt: "An effect subscribes to an external event. What should its cleanup usually do?",
+        choices: [
+          "Create a second subscription",
+          "Remove the old subscription before replacing the effect or removing the component",
+          "Reset every prop to its initial value",
+          "Force an extra render"
+        ],
+        answer: 1,
+        explanation: "Cleanup undoes work started by the previous effect setup, such as removing an event listener."
+      },
+      {
+        prompt: "How can a fetch request be given a cancellation signal?",
+        choices: [
+          "Pass an AbortController signal to fetch, then call abort() on that controller",
+          "Call clearInterval() on the response",
+          "Pass preventDefault() as the request signal",
+          "Call JSON.parse() on the request URL"
+        ],
+        answer: 0,
+        explanation: "Create an AbortController, pass its signal in the fetch options, and abort it when the request is no longer needed."
+      },
+      {
+        prompt: "A newer search result appears, then an earlier response replaces it. What kind of issue is this?",
+        choices: [
+          "A layout shift",
+          "An out-of-order response allowed stale data to win",
+          "A timer drift",
+          "A missing JSX key"
+        ],
+        answer: 1,
+        explanation: "Requests may finish in a different order than they started. Ignore or cancel outdated requests so they cannot overwrite newer results."
+      },
+      {
+        prompt: "An effect starts a repeating timer. What should its cleanup do?",
+        choices: [
+          "Call clearInterval() with the timer's ID",
+          "Call clearTimeout() without an ID",
+          "Set a local variable to null and leave the timer running",
+          "Nothing; intervals stop automatically on a re-render"
+        ],
+        answer: 0,
+        explanation: "Keep the ID returned by setInterval and pass it to clearInterval during cleanup."
+      },
+      {
+        prompt: "What is the effect's behavior when useEffect has no second argument?",
+        choices: [
+          "Its callback runs after each committed render",
+          "Its callback runs only once",
+          "Its callback runs only when props change",
+          "Its callback runs before React renders"
+        ],
+        answer: 0,
+        explanation: "Leaving out the dependency argument makes the effect run after every committed render."
+      },
+      {
+        prompt: "You already have price and quantity values and need to display their product. Where should you calculate it?",
+        choices: [
+          "During render, using the existing values",
+          "In another state variable updated by an effect",
+          "Inside a repeating timer",
+          "In local storage"
+        ],
+        answer: 0,
+        explanation: "A value derived from existing props or state can be calculated during render without extra state or an effect."
+      },
+      {
+        prompt: "Which pattern can make an effect repeatedly trigger itself?",
+        choices: [
+          "The effect updates a state value that it watches on every run",
+          "The effect returns a cleanup function",
+          "The component renders a text label",
+          "A button receives a CSS class"
+        ],
+        answer: 0,
+        explanation: "If an effect changes one of its own dependencies each time it runs, that change can schedule the effect again."
+      },
+      {
+        prompt: "In a live search, why cancel a request after the user enters a newer query?",
+        choices: [
+          "To avoid wasting work and prevent an outdated response from becoming visible",
+          "To clear the search input",
+          "To stop React from rendering",
+          "To make the request synchronous"
+        ],
+        answer: 0,
+        explanation: "The earlier query is no longer current, so cancellation can save resources and avoid showing stale results."
+      },
+      {
+        prompt: "An effect depends on roomId. When does React call that effect's cleanup?",
+        choices: [
+          "Before setting up the effect for a changed roomId, and when the component unmounts",
+          "Only before the first render",
+          "After every browser click",
+          "React never calls effect cleanup functions"
+        ],
+        answer: 0,
+        explanation: "When dependencies change, React cleans up the previous setup before running the new one; it also cleans up on unmount."
+      },
+      {
+        prompt: "Which task is the clearest reason to use an effect?",
+        choices: [
+          "Keeping a browser event listener synchronized with a component",
+          "Formatting a static heading",
+          "Calculating a visible total from existing state",
+          "Combining two strings for a label"
+        ],
+        answer: 0,
+        explanation: "Effects are for synchronizing a component with systems outside React, such as browser APIs, subscriptions, timers, or networks."
+      }
+    ];
+
+    const concepts = [
+      {
+        title: "Dependency lists",
+        prompt: "A message should update its effect whenever status changes. Which dependency list fits?",
+        choices: ["[]", "[status]", "Leave out the dependency argument"],
+        answer: 1,
+        explanation: "Listing status makes React re-run the effect when that value changes."
+      },
+      {
+        title: "Cleanup timing",
+        prompt: "When might React call an effect's cleanup function?",
+        choices: [
+          "Before replacing an effect setup and when the component unmounts",
+          "Only before the first render",
+          "Only after a button click"
+        ],
+        answer: 0,
+        explanation: "Cleanup releases resources from the previous setup before the next setup or when the component is removed."
+      },
+      {
+        title: "Timer cleanup",
+        prompt: "Which browser function cancels a repeating interval when given its ID?",
+        choices: ["stopInterval()", "clearInterval()", "abort()"],
+        answer: 1,
+        explanation: "Call clearInterval with the ID returned by setInterval."
+      },
+      {
+        title: "Request cancellation",
+        prompt: "Which object supplies a signal that fetch can use for cancellation?",
+        choices: ["AbortController", "URLSearchParams", "FormData"],
+        answer: 0,
+        explanation: "Pass controller.signal to fetch, then call controller.abort() when the request should stop."
+      },
+      {
+        title: "Outdated responses",
+        prompt: "A previous search finishes after the latest search. What should the UI do?",
+        choices: [
+          "Replace the latest result with the previous one",
+          "Ignore the response for the obsolete query",
+          "Reload the whole page"
+        ],
+        answer: 1,
+        explanation: "Only a response belonging to the current query should be allowed to update the visible results."
+      },
+      {
+        title: "Derived values",
+        prompt: "Where should a display name made from existing firstName and lastName values usually be computed?",
+        choices: ["During render", "In a repeating interval", "In local storage"],
+        answer: 0,
+        explanation: "Calculate simple derived values directly from existing state instead of storing a duplicate value."
+      },
+      {
+        title: "Repeated effects",
+        prompt: "Which situation can cause an effect to run in a loop?",
+        choices: [
+          "The effect repeatedly changes a value in its own dependency list",
+          "The component contains a button",
+          "A CSS class is added to an element"
+        ],
+        answer: 0,
+        explanation: "Changing a watched value in every effect run can schedule another render and another effect run."
+      },
+      {
+        title: "External synchronization",
+        prompt: "Which task is a typical use for useEffect?",
+        choices: [
+          "Connecting to an external timer or browser API",
+          "Calculating a total from an array",
+          "Formatting a static label"
+        ],
+        answer: 0,
+        explanation: "Use effects to synchronize React with external systems; ordinary calculations belong in render."
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    const quizForm = document.getElementById("quizForm");
+    const questionsContainer = document.getElementById("questions");
+    const answeredCount = document.getElementById("answeredCount");
+    const progressTrack = document.querySelector(".progress-track");
+    const progressFill = document.getElementById("progressFill");
+    const quizNotice = document.getElementById("quizNotice");
+    const scoreCard = document.getElementById("scoreCard");
+    const selectedAnswers = Array(questions.length).fill(null);
+    const selectedConcepts = Array(concepts.length).fill(null);
+    let submitted = false;
+
+    function makeQuestionCard(question, questionIndex) {
+      const fieldset = document.createElement("fieldset");
+      fieldset.className = "question-card";
+      fieldset.dataset.questionIndex = String(questionIndex);
+
+      const legend = document.createElement("legend");
+      const number = document.createElement("span");
+      number.className = "question-number";
+      number.textContent = String(questionIndex + 1).padStart(2, "0");
+      const prompt = document.createElement("span");
+      prompt.textContent = question.prompt;
+      legend.append(number, prompt);
+      fieldset.append(legend);
+
+      const options = document.createElement("div");
+      options.className = "options";
+      question.choices.forEach((choice, choiceIndex) => {
+        const label = document.createElement("label");
+        label.className = "option";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `question-${questionIndex}`;
+        input.value = String(choiceIndex);
+        input.dataset.questionIndex = String(questionIndex);
+        const text = document.createElement("span");
+        text.textContent = `${letters[choiceIndex]}. ${choice}`;
+        label.append(input, text);
+        options.append(label);
+      });
+      fieldset.append(options);
+
+      const feedback = document.createElement("div");
+      feedback.className = "feedback";
+      feedback.id = `feedback-${questionIndex}`;
+      feedback.setAttribute("aria-live", "polite");
+      feedback.hidden = true;
+      fieldset.append(feedback);
+      return fieldset;
+    }
+
+    function updateQuizProgress() {
+      const count = selectedAnswers.filter((answer) => answer !== null).length;
+      answeredCount.textContent = `${count} of ${questions.length} answered`;
+      progressFill.style.width = `${(count / questions.length) * 100}%`;
+      progressTrack.setAttribute("aria-valuenow", String(count));
+    }
+
+    function clearQuizResults() {
+      submitted = false;
+      scoreCard.hidden = true;
+      scoreCard.replaceChildren();
+      questionsContainer.querySelectorAll(".question-card").forEach((card) => {
+        const feedback = card.querySelector(".feedback");
+        feedback.hidden = true;
+        feedback.textContent = "";
+        feedback.className = "feedback";
+        card.querySelectorAll(".option").forEach((option) => {
+          option.classList.remove("correct-answer", "incorrect-answer");
+          option.classList.toggle("selected", option.querySelector("input").checked);
+        });
+      });
+    }
+
+    questionsContainer.replaceChildren(...questions.map(makeQuestionCard));
+    updateQuizProgress();
+
+    quizForm.addEventListener("change", (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || input.type !== "radio") return;
+
+      const questionIndex = Number(input.dataset.questionIndex);
+      selectedAnswers[questionIndex] = Number(input.value);
+      if (submitted) clearQuizResults();
+      input.closest(".question-card").querySelectorAll(".option").forEach((option) => {
+        option.classList.toggle("selected", option.querySelector("input").checked);
+      });
+      quizNotice.hidden = true;
+      updateQuizProgress();
+    });
+
+    quizForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const firstUnanswered = selectedAnswers.indexOf(null);
+      if (firstUnanswered !== -1) {
+        quizNotice.hidden = false;
+        questionsContainer.querySelectorAll(".question-card")[firstUnanswered].querySelector("input").focus();
+        return;
+      }
+
+      submitted = true;
+      quizNotice.hidden = true;
+      let score = 0;
+      questions.forEach((question, index) => {
+        const card = questionsContainer.querySelector(`[data-question-index="${index}"]`);
+        const feedback = card.querySelector(".feedback");
+        const correct = selectedAnswers[index] === question.answer;
+        const options = card.querySelectorAll(".option");
+        if (correct) score += 1;
+
+        options[question.answer].classList.add("correct-answer");
+        if (!correct) options[selectedAnswers[index]].classList.add("incorrect-answer");
+
+        feedback.classList.add(correct ? "correct" : "incorrect");
+        feedback.textContent = correct
+          ? `Correct! ${question.explanation}`
+          : `Not quite. The correct answer is ${letters[question.answer]}. ${question.choices[question.answer]}. ${question.explanation}`;
+        feedback.hidden = false;
+      });
+
+      const heading = document.createElement("h3");
+      heading.textContent = `Your score: ${score} / ${questions.length}`;
+      const percentage = document.createElement("p");
+      percentage.textContent = `${Math.round((score / questions.length) * 100)}% correct`;
+      const encouragement = document.createElement("p");
+      encouragement.textContent = score === questions.length
+        ? "Perfect score! You’ve got these effect concepts down. 🌟"
+        : score >= 9
+          ? "Lovely work! Review any explanations that surprised you. 🌷"
+          : "Keep practicing — the explanations below can help you review. 💜";
+      scoreCard.replaceChildren(heading, percentage, encouragement);
+      scoreCard.hidden = false;
+    });
+
+    document.getElementById("resetQuiz").addEventListener("click", () => {
+      quizForm.reset();
+      selectedAnswers.fill(null);
+      clearQuizResults();
+      quizNotice.hidden = true;
+      questionsContainer.querySelectorAll(".option").forEach((option) => {
+        option.classList.remove("selected", "correct-answer", "incorrect-answer");
+      });
+      updateQuizProgress();
+    });
+
+    function makeConceptCard(concept, conceptIndex) {
+      const card = document.createElement("article");
+      card.className = "concept-card";
+      const title = document.createElement("h3");
+      title.textContent = `${String(conceptIndex + 1).padStart(2, "0")} · ${concept.title}`;
+      const prompt = document.createElement("p");
+      prompt.className = "concept-question";
+      prompt.textContent = concept.prompt;
+      const options = document.createElement("div");
+      options.className = "concept-options";
+      options.setAttribute("role", "group");
+      options.setAttribute("aria-label", `${concept.title} answer choices`);
+
+      concept.choices.forEach((choice, choiceIndex) => {
+        const button = document.createElement("button");
+        button.className = "concept-option";
+        button.type = "button";
+        button.dataset.conceptIndex = String(conceptIndex);
+        button.dataset.choiceIndex = String(choiceIndex);
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = `${letters[choiceIndex]}. ${choice}`;
+        options.append(button);
+      });
+
+      const feedback = document.createElement("p");
+      feedback.className = "concept-feedback";
+      feedback.setAttribute("aria-live", "polite");
+      feedback.hidden = true;
+      card.append(title, prompt, options, feedback);
+      return card;
+    }
+
+    const conceptsContainer = document.getElementById("concepts");
+    conceptsContainer.replaceChildren(...concepts.map(makeConceptCard));
+
+    conceptsContainer.addEventListener("click", (event) => {
+      const button = event.target.closest(".concept-option");
+      if (!button) return;
+
+      const conceptIndex = Number(button.dataset.conceptIndex);
+      const choiceIndex = Number(button.dataset.choiceIndex);
+      const concept = concepts[conceptIndex];
+      const correct = choiceIndex === concept.answer;
+      const card = button.closest(".concept-card");
+      selectedConcepts[conceptIndex] = choiceIndex;
+
+      card.querySelectorAll(".concept-option").forEach((option, index) => {
+        option.classList.toggle("selected", index === choiceIndex);
+        option.classList.toggle("correct-answer", index === concept.answer);
+        option.classList.toggle("incorrect-answer", index === choiceIndex && !correct);
+        option.setAttribute("aria-pressed", String(index === choiceIndex));
+      });
+
+      const feedback = card.querySelector(".concept-feedback");
+      feedback.className = `concept-feedback ${correct ? "correct" : "incorrect"}`;
+      feedback.textContent = correct
+        ? `Correct! ${concept.explanation}`
+        : `Not quite. The best answer is ${letters[concept.answer]}. ${concept.choices[concept.answer]}. ${concept.explanation}`;
+      feedback.hidden = false;
+
+      const checkedCount = selectedConcepts.filter((answer) => answer !== null).length;
+      document.getElementById("conceptProgress").textContent = `${checkedCount} of ${concepts.length} checked`;
+    });
+
+    document.getElementById("resetConcepts").addEventListener("click", () => {
+      selectedConcepts.fill(null);
+      conceptsContainer.querySelectorAll(".concept-card").forEach((card) => {
+        card.querySelectorAll(".concept-option").forEach((button) => {
+          button.classList.remove("selected", "correct-answer", "incorrect-answer");
+          button.setAttribute("aria-pressed", "false");
+        });
+        const feedback = card.querySelector(".concept-feedback");
+        feedback.className = "concept-feedback";
+        feedback.textContent = "";
+        feedback.hidden = true;
+      });
+      document.getElementById("conceptProgress").textContent = `0 of ${concepts.length} checked`;
+    });
+  </script>
+</body>
+</html>
