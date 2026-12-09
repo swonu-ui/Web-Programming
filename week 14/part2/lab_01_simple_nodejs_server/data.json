@@ -1,0 +1,10 @@
+{
+  "lab": "Tiny Node.js Server",
+  "week": "14.2",
+  "mascot": "Mochi the cloud",
+  "routes": [
+    { "method": "GET", "path": "/", "purpose": "A friendly welcome" },
+    { "method": "GET", "path": "/time", "purpose": "The current time in ISO format" },
+    { "method": "GET", "path": "/data", "purpose": "This JSON file" }
+  ]
+}

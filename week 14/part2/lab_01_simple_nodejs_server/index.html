@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f5">
+  <meta name="description" content="A cute, interactive Week 14.2 lab for building a simple Node.js HTTP server.">
+  <link rel="icon" href="data:,">
+  <title>Lab · Build a Simple Node.js Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #493d56;
+      --muted: #81758b;
+      --cream: #fffaf5;
+      --pink: #f3b3c7;
+      --pink-soft: #fff0f5;
+      --lavender: #ded2f2;
+      --lavender-soft: #f6f1ff;
+      --mint: #cde8dc;
+      --mint-soft: #edf8f2;
+      --yellow: #ffe6a5;
+      --line: #eee4dc;
+      --white: #fff;
+      --shadow: 0 10px 28px rgba(88, 68, 89, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 18px 54px;
+      color: var(--ink);
+      font: 15px/1.7 "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 5% 8%, rgba(243,179,199,.28) 0 7%, transparent 7.2%),
+        radial-gradient(circle at 96% 9%, rgba(222,210,242,.38) 0 9%, transparent 9.2%),
+        linear-gradient(135deg, #fffaf5, #fffdfb 56%, #faf7ff);
+    }
+    a { color: inherit; }
+    button, textarea { font: inherit; }
+    button { color: inherit; }
+    .wrap { width: min(1050px, 100%); margin: 0 auto; }
+    .back {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: var(--muted); font-size: 13px; font-weight: 800; text-decoration: none;
+    }
+    .back:hover { color: var(--ink); }
+    .hero { padding: 35px 0 25px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #806f8c; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 23px; height: 3px; border-radius: 9px; background: var(--pink); }
+    h1, h2, h3 { font-family: "Nunito", sans-serif; }
+    h1 { margin: 10px 0 10px; font-size: clamp(42px, 7vw, 65px); line-height: 1; letter-spacing: -.055em; }
+    h1 span { color: #9778b4; }
+    .hero > p { max-width: 760px; margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+    .project-path {
+      display: flex; align-items: center; justify-content: space-between; gap: 15px;
+      margin-top: 21px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 17px;
+      background: rgba(255,255,255,.82); box-shadow: var(--shadow);
+    }
+    .project-path small { display: block; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .14em; }
+    .project-path code { display: block; margin-top: 4px; color: #6d557e; font-weight: 800; }
+    .project-path a {
+      flex: 0 0 auto; padding: 9px 13px; border-radius: 11px; background: var(--lavender-soft);
+      color: #705c87; font-size: 12px; font-weight: 900; text-decoration: none;
+    }
+    .project-path a:hover { background: var(--lavender); }
+    .card {
+      margin: 15px 0; padding: 23px; border: 1px solid var(--line);
+      border-radius: 21px; background: rgba(255,255,255,.87); box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.025em; }
+    .card > p { color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 17px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li {
+      display: grid; grid-template-columns: 31px 1fr; gap: 10px; align-items: start;
+      padding: 12px; border-radius: 13px; background: #fff9fb; color: #6c6173; font-size: 13px;
+    }
+    .steps li:nth-child(3n + 2) { background: var(--lavender-soft); }
+    .steps li:nth-child(3n) { background: var(--mint-soft); }
+    .steps li::before {
+      counter-increment: step; content: counter(step); width: 27px; height: 27px;
+      display: grid; place-items: center; border-radius: 9px; background: var(--white);
+      color: #836d96; font-size: 12px; font-weight: 900;
+    }
+    .simulator-intro { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 16px; }
+    .simulator-intro .sparkle { font-size: 21px; }
+    .simulator-intro p { margin: 0; color: var(--muted); font-size: 13px; }
+    .simulator-intro strong { color: var(--ink); }
+    .runner {
+      overflow: hidden; border: 1px solid #e8dfeb; border-radius: 17px;
+      background: #fcfaff; box-shadow: inset 0 1px 0 #fff;
+    }
+    .runner-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-bottom: 1px solid #e8dfeb; background: #f7f2fb;
+    }
+    .runtime { display: inline-flex; align-items: center; gap: 8px; color: #6b5c77; font-size: 12px; font-weight: 900; }
+    .runtime-dot { width: 9px; height: 9px; border-radius: 50%; background: #c3b9c9; }
+    .runtime.online .runtime-dot { background: #71b897; box-shadow: 0 0 0 4px #dff3e8; }
+    .runtime.offline .runtime-dot { background: #d5869e; box-shadow: 0 0 0 4px #fce6ed; }
+    .runner-actions { display: flex; gap: 8px; }
+    .button {
+      min-height: 37px; padding: 0 13px; border: 0; border-radius: 10px;
+      background: var(--ink); color: var(--white); font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .button.soft { border: 1px solid #e7ddec; background: var(--white); color: #6b5c77; }
+    .button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .button:disabled { opacity: .58; cursor: wait; transform: none; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #a68bc6; outline-offset: 3px; }
+    .file-tabs { display: flex; gap: 3px; overflow-x: auto; padding: 8px 9px 0; background: #faf7fc; }
+    .file-tab {
+      min-height: 35px; padding: 0 12px; border: 0; border-radius: 9px 9px 0 0;
+      background: transparent; color: #867b8e; font: 700 11px "DM Sans", sans-serif; cursor: pointer; white-space: nowrap;
+    }
+    .file-tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 -1px 0 #eee4f1, 1px 0 0 #eee4f1, -1px 0 0 #eee4f1; }
+    .editor-meta { display: flex; align-items: center; justify-content: space-between; padding: 8px 13px; border-top: 1px solid #eee7f1; background: #fff; color: #92879b; font-size: 10px; }
+    .editor-meta strong { color: #72617f; }
+    .editor {
+      display: block; width: 100%; min-height: 290px; resize: vertical; padding: 17px 18px;
+      border: 0; border-top: 1px solid #f0eaf3; border-radius: 0; outline: 0;
+      background: #fff; color: #655773; tab-size: 2;
+      font: 12px/1.8 "SFMono-Regular", Consolas, monospace; white-space: pre; overflow: auto;
+    }
+    .editor:focus-visible { outline-offset: -3px; }
+    .editor-note { margin: 0; padding: 10px 13px; border-top: 1px solid #eee7f1; background: #fff; color: #83778f; font-size: 11px; }
+    .console-wrap { border-top: 1px solid #e8dfeb; }
+    .console-label { display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; color: #766b80; font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .console {
+      min-height: 92px; max-height: 190px; overflow: auto; margin: 0; padding: 12px 14px;
+      background: #f4f0f8; color: #6c5e78; white-space: pre-wrap; overflow-wrap: anywhere;
+      font: 11px/1.7 "SFMono-Regular", Consolas, monospace;
+    }
+    .route-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .route-heading h2 { margin: 0; }
+    .route-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; background: white; font-size: 12px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #f0e9e3; text-align: left; }
+    th { background: #faf6f3; color: #7b6e80; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td code { color: #745d87; font-weight: 800; }
+    .expected { color: #81758b; }
+    .got { min-width: 88px; color: #81758b; }
+    .got.good { color: #4b8a6c; font-weight: 900; }
+    .got.bad { color: #b35474; font-weight: 900; }
+    .result-tag { display: inline-flex; align-items: center; gap: 5px; color: #93889b; font-size: 10px; font-weight: 900; }
+    .result-tag.good { color: #4b8a6c; }
+    .result-tag.bad { color: #b35474; }
+    .try-button { padding: 5px 9px; border: 1px solid #e8dfeb; border-radius: 8px; background: #fff; color: #715e81; font-size: 10px; font-weight: 900; cursor: pointer; }
+    .try-button:hover { background: var(--lavender-soft); }
+    .route-footnote { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .idea-list { display: grid; gap: 10px; margin: 15px 0 0; padding: 0; list-style: none; }
+    .idea-list li { padding: 13px 15px; border-radius: 13px; background: #fff8f8; color: #6d6173; font-size: 13px; }
+    .idea-list li:nth-child(2) { background: var(--lavender-soft); }
+    .idea-list li:nth-child(3) { background: var(--mint-soft); }
+    .idea-list li:nth-child(4) { background: #fff9e9; }
+    .idea-list strong { color: var(--ink); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .two-col .card { margin: 15px 0; }
+    .terminal {
+      overflow: auto; margin: 13px 0 0; padding: 15px; border: 1px solid #e8dfeb;
+      border-radius: 13px; background: #fcfaff; color: #655773;
+      font: 12px/1.8 "SFMono-Regular", Consolas, monospace;
+    }
+    .bullet-list { margin: 12px 0 0; padding-left: 20px; color: #6e6376; font-size: 13px; }
+    .bullet-list li + li { margin-top: 7px; }
+    .tip { margin: 13px 0 0; padding: 11px 13px; border-radius: 11px; background: var(--mint-soft); color: #557865; font-size: 12px; }
+    .extension {
+      margin: 15px 0; padding: 24px; border: 1px solid #e9dff0; border-radius: 21px;
+      background: linear-gradient(135deg, rgba(246,241,255,.95), rgba(255,255,255,.92));
+      box-shadow: var(--shadow);
+    }
+    .extension h2 { margin: 0 0 7px; font-size: 22px; }
+    .extension p { color: var(--muted); }
+    .extension-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; align-items: start; }
+    .extension-grid pre { overflow: auto; margin: 7px 0 0; padding: 15px; border: 1px solid #e8dfeb; border-radius: 13px; background: #fff; color: #655773; font: 11px/1.75 "SFMono-Regular", Consolas, monospace; }
+    .exercise-list { display: grid; gap: 10px; margin-top: 13px; }
+    details.exercise { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    details.exercise:nth-child(2) { background: #fcfaff; }
+    details.exercise summary { padding: 13px 15px; color: var(--ink); font-weight: 900; cursor: pointer; list-style-position: inside; }
+    .exercise-body { padding: 0 16px 15px; color: #71667a; font-size: 12px; }
+    .exercise-body p { margin: 0; }
+    .exercise-body pre { overflow: auto; margin: 10px 0; padding: 12px; border-radius: 10px; background: #f8f5fb; color: #655773; font: 11px/1.65 "SFMono-Regular", Consolas, monospace; }
+    .answer { padding: 11px 13px; border-left: 3px solid var(--pink); border-radius: 8px; background: var(--pink-soft); }
+    footer { padding: 25px 0 10px; color: var(--muted); text-align: center; font-size: 11px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+    @media (max-width: 720px) {
+      body { padding: 20px 14px 40px; }
+      .steps, .two-col, .extension-grid { grid-template-columns: 1fr; }
+      .card, .extension { padding: 18px; }
+      .project-path { align-items: flex-start; flex-direction: column; }
+      .project-path a { align-self: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding-top: 26px; }
+      .runner-head { align-items: flex-start; flex-direction: column; }
+      .runner-actions { width: 100%; }
+      .runner-actions .button { flex: 1; }
+      .route-heading { align-items: flex-start; flex-direction: column; }
+      .editor { min-height: 250px; padding: 13px; font-size: 11px; }
+      .card h2, .extension h2 { font-size: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="https://swonu-ui.github.io/Web-Programming/#week14-title">← Week 14 projects</a>
+
+    <header class="hero">
+      <div class="eyebrow">Week 14.2 · Node.js fundamentals</div>
+      <h1>Build a simple <span>Node.js server</span></h1>
+      <p>Practice the built-in <code>http</code> module with a tiny server: welcome visitors, return the current time, send JSON from a file, and handle routes that aren't found. Then launch the real project on your computer.</p>
+      <div class="project-path">
+        <div>
+          <small>PROJECT DIRECTORY · PART 2</small>
+          <code>week 14/part2/lab_01_simple_nodejs_server/</code>
+        </div>
+        <a href="#run-here">↓ Open the interactive lab</a>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="steps-title">
+      <div class="eyebrow">From the lecture</div>
+      <h2 id="steps-title">The lab steps 🪜</h2>
+      <ol class="steps">
+        <li>Create a project folder and move into it.</li>
+        <li>Initialize the project with <code>npm init -y</code>.</li>
+        <li>Create <code>server.js</code> with Node's built-in <code>http</code> module.</li>
+        <li>Add routes: <code>GET /</code>, <code>GET /time</code>, and a 404 for everything else.</li>
+        <li>Add a <code>start</code> script to <code>package.json</code>.</li>
+        <li>Read the listening port from <code>.env</code>.</li>
+        <li>Bonus: read <code>data.json</code> with <code>fs</code> at <code>GET /data</code>.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="run-here" aria-labelledby="runner-title">
+      <div class="eyebrow">Try the project</div>
+      <h2 id="runner-title">Run the lab here 🧪</h2>
+      <div class="simulator-intro">
+        <span class="sparkle" aria-hidden="true">✨</span>
+        <p><strong>Browser preview:</strong> GitHub Pages can't start a Node.js process, so this panel simulates the project's routes and lets you experiment with <code>.env</code> and <code>data.json</code>. For the actual Node.js server, use the local run instructions below.</p>
+      </div>
+
+      <div class="runner">
+        <div class="runner-head">
+          <div class="runtime" id="runtime-status"><span class="runtime-dot"></span><span id="runtime-label">Server stopped</span></div>
+          <div class="runner-actions">
+            <button class="button" id="run-server" type="button">▶ Run</button>
+            <button class="button soft" id="reset-lab" type="button">↺ Reset files</button>
+          </div>
+        </div>
+        <div class="file-tabs" role="tablist" aria-label="Project files">
+          <button class="file-tab" type="button" role="tab" aria-selected="true" data-file="server.js">server.js</button>
+          <button class="file-tab" type="button" role="tab" aria-selected="false" data-file="package.json">package.json</button>
+          <button class="file-tab" type="button" role="tab" aria-selected="false" data-file=".env">.env</button>
+          <button class="file-tab" type="button" role="tab" aria-selected="false" data-file="data.json">data.json</button>
+        </div>
+        <div class="editor-meta">
+          <strong id="active-file">server.js</strong>
+          <span id="editor-state">reference code · read only</span>
+        </div>
+        <label class="sr-only" for="file-editor">Selected project file</label>
+        <textarea class="editor" id="file-editor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <p class="editor-note" id="editor-note">The browser preview models these routes. Edit <code>.env</code> or <code>data.json</code> to change its port or response; JavaScript edits run with real Node.js on your computer.</p>
+        <div class="console-wrap">
+          <div class="console-label"><span>little server console</span><span id="console-count">waiting ✿</span></div>
+          <pre class="console" id="console-output" aria-live="polite">Ready when you are! Press ▶ Run, then try a route below.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="routes-title">
+      <div class="route-heading">
+        <div>
+          <div class="eyebrow">Make a request</div>
+          <h2 id="routes-title">Check every route 🌷</h2>
+          <p>Run the server first, then send a request to each route.</p>
+        </div>
+        <button class="button" id="run-all" type="button" disabled>Run all checks</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Request</th><th>Expected</th><th>Got</th><th>Result</th><th><span class="sr-only">Action</span></th></tr>
+          </thead>
+          <tbody>
+            <tr data-test-path="/">
+              <td><code>GET /</code></td><td class="expected">200 · Welcome</td>
+              <td class="got">not run yet</td><td><span class="result-tag">○ waiting</span></td>
+              <td><button class="try-button" type="button" data-request="/">Send</button></td>
+            </tr>
+            <tr data-test-path="/time">
+              <td><code>GET /time</code></td><td class="expected">200 · current time JSON</td>
+              <td class="got">not run yet</td><td><span class="result-tag">○ waiting</span></td>
+              <td><button class="try-button" type="button" data-request="/time">Send</button></td>
+            </tr>
+            <tr data-test-path="/data">
+              <td><code>GET /data</code></td><td class="expected">200 · data.json</td>
+              <td class="got">not run yet</td><td><span class="result-tag">○ waiting</span></td>
+              <td><button class="try-button" type="button" data-request="/data">Send</button></td>
+            </tr>
+            <tr data-test-path="/other">
+              <td><code>GET /other</code></td><td class="expected">404 · Not Found</td>
+              <td class="got">not run yet</td><td><span class="result-tag">○ waiting</span></td>
+              <td><button class="try-button" type="button" data-request="/other">Send</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="route-footnote">The response body and status for the latest request show in the console above.</p>
+    </section>
+
+    <section class="card" aria-labelledby="things-title">
+      <div class="eyebrow">Experiment</div>
+      <h2 id="things-title">Things to try 🍡</h2>
+      <ul class="idea-list">
+        <li><strong>Change the port:</strong> open the <code>.env</code> tab, set <code>PORT=4000</code>, press Run, then try a route again.</li>
+        <li><strong>Edit the JSON file:</strong> change <code>data.json</code>, press Run, and send <code>GET /data</code>.</li>
+        <li><strong>Break the JSON:</strong> remove a closing brace and request <code>/data</code>. It should return 500 while <code>/</code> keeps working.</li>
+        <li><strong>Try a query string:</strong> <code>/time?format=iso</code> still matches the <code>/time</code> route because routing uses the URL pathname. <button class="try-button" type="button" data-request="/time?format=iso">Try it</button></li>
+      </ul>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="local-title">
+        <div class="eyebrow">Use real Node.js</div>
+        <h2 id="local-title">Run it on your computer 💻</h2>
+        <p>Open the repository root in a terminal and start the real HTTP server:</p>
+        <pre class="terminal"><code>cd "week 14/part2/lab_01_simple_nodejs_server"
+cp .env.example .env
+npm start</code></pre>
+        <p class="tip">Then visit <code>http://localhost:3000/lab</code>, or use <code>curl -i http://localhost:3000/time</code> to inspect an HTTP response.</p>
+      </section>
+      <section class="card" aria-labelledby="choices-title">
+        <div class="eyebrow">Under the hood</div>
+        <h2 id="choices-title">A few careful choices 🧵</h2>
+        <ul class="bullet-list">
+          <li>Each route sends one response, so headers aren't accidentally written twice.</li>
+          <li>A broken or missing <code>data.json</code> returns 500 for that request without stopping the server.</li>
+          <li><code>new URL(req.url, ...)</code> separates the pathname from a query string.</li>
+          <li><code>path.join(__dirname, ...)</code> locates project files independently of the launch directory.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="extension" aria-labelledby="extension-title">
+      <div class="eyebrow">Extension · deployment idea</div>
+      <h2 id="extension-title">Add a tiny contact endpoint 💌</h2>
+      <p>Turn the server into a portfolio contact workflow by adding <code>POST /api/contact</code>. This is an outline; a production version also needs a bounded JSON body parser, validation, restricted CORS, and persistent storage.</p>
+      <div class="extension-grid">
+        <pre><code>if (req.method === "POST" &amp;&amp; pathname === "/api/contact") {
+  const message = await readJsonBody(req);
+  if (!message.name || !message.email || !message.message) {
+    return sendJson(res, 400, { error: "Please fill in every field." });
+  }
+  return sendJson(res, 201, { ok: true });
+}</code></pre>
+        <ul class="bullet-list">
+          <li>Use a persistent store for deployed contact messages.</li>
+          <li>Listen on <code>process.env.PORT</code> for a hosting platform.</li>
+          <li>Keep private configuration out of browser code and Git.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="practice-title">
+      <div class="eyebrow">Knowledge check</div>
+      <h2 id="practice-title">Four little practice prompts 📚</h2>
+      <p>Think it through first, then open a card to compare your answer.</p>
+      <div class="exercise-list">
+        <details class="exercise">
+          <summary>E1 · When should you use readFile instead of readFileSync?</summary>
+          <div class="exercise-body"><p>Use asynchronous <code>readFile</code> in a server so file I/O doesn't block the event loop while other requests wait to be handled.</p></div>
+        </details>
+        <details class="exercise">
+          <summary>E2 · What does require("./math") return?</summary>
+          <div class="exercise-body"><p>It returns the value assigned to <code>module.exports</code>. Initially <code>exports</code> points to that same object, but reassigning <code>exports</code> alone won't replace it.</p></div>
+        </details>
+        <details class="exercise">
+          <summary>E3 · How can you list files and their sizes?</summary>
+          <div class="exercise-body">
+            <pre>const fs = require("node:fs");
+const path = require("node:path");
+
+for (const name of fs.readdirSync(".")) {
+  const file = path.join(".", name);
+  if (fs.statSync(file).isFile()) {
+    console.log(name, fs.statSync(file).size);
+  }
+}</pre>
+            <p><code>readdirSync</code> lists names, <code>path.join</code> builds paths, and <code>statSync</code> reports file sizes.</p>
+          </div>
+        </details>
+        <details class="exercise">
+          <summary>E4 · Why keep node_modules and .env out of Git?</summary>
+          <div class="exercise-body"><p><code>node_modules</code> can be rebuilt from the package manifest; <code>.env</code> can contain private values. Commit a safe <code>.env.example</code> instead.</p></div>
+        </details>
+      </div>
+      <p class="tip"><strong>Completion goal:</strong> run each route locally, try a broken JSON file, and explain what status and response you expect.</p>
+    </section>
+
+    <footer>Week 14.2 · Built with Node.js, soft colors, and tiny steps ☁️</footer>
+  </main>
+
+  <script>
+    const defaultFiles = {
+      "server.js": `const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = __dirname;
+
+function readPort() {
+  let value = process.env.PORT;
+  if (value === undefined) {
+    try {
+      const envFile = fs.readFileSync(path.join(ROOT, ".env"), "utf8");
+      const portLine = envFile.match(/^\\s*PORT\\s*=\\s*(.*?)\\s*$/m);
+      value = portLine?.[1]?.replace(/^(['"])(.*)\\1$/, "$2");
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+  const port = Number(value || 3000);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("PORT must be a whole number between 1 and 65535.");
+  }
+  return port;
+}
+
+function sendText(res, status, text) {
+  res.writeHead(status, { "Content-Type": "text/plain; charset=utf-8" });
+  res.end(text);
+}
+
+function sendJson(res, status, value) {
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+  res.end(JSON.stringify(value, null, 2));
+}
+
+const server = http.createServer(async (req, res) => {
+  if (req.method !== "GET") {
+    res.setHeader("Allow", "GET");
+    sendText(res, 405, "Method Not Allowed");
+    return;
+  }
+  try {
+    const url = new URL(req.url, "http://localhost");
+    if (url.pathname === "/lab" || url.pathname === "/lab/" || url.pathname === "/index.html") {
+      const page = await fs.promises.readFile(path.join(ROOT, "index.html"));
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(page);
+      return;
+    }
+    if (url.pathname === "/") return sendText(res, 200, "Welcome");
+    if (url.pathname === "/time") return sendJson(res, 200, { time: new Date().toISOString() });
+    if (url.pathname === "/data") {
+      const content = await fs.promises.readFile(path.join(ROOT, "data.json"), "utf8");
+      return sendJson(res, 200, JSON.parse(content));
+    }
+    sendText(res, 404, "Not Found");
+  } catch (error) {
+    console.error("Request failed:", error);
+    if (!res.headersSent) sendText(res, 500, "Internal Server Error");
+    else res.destroy(error);
+  }
+});
+
+const port = readPort();
+server.listen(port, "0.0.0.0", () => {
+  console.log("Tiny Server is ready at http://localhost:" + port);
+  console.log("Open the live lab at http://localhost:" + port + "/lab");
+});`,
+      "package.json": `{
+  "name": "tiny-node-server-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}`,
+      ".env": `PORT=3000`,
+      "data.json": `{
+  "lab": "Tiny Node.js Server",
+  "week": "14.2",
+  "mascot": "Mochi the cloud",
+  "routes": [
+    { "method": "GET", "path": "/", "purpose": "A friendly welcome" },
+    { "method": "GET", "path": "/time", "purpose": "The current time in ISO format" },
+    { "method": "GET", "path": "/data", "purpose": "This JSON file" }
+  ]
+}`
+    };
+    const files = { ...defaultFiles };
+    const tabs = [...document.querySelectorAll(".file-tab")];
+    const editor = document.querySelector("#file-editor");
+    const activeFile = document.querySelector("#active-file");
+    const editorState = document.querySelector("#editor-state");
+    const editorNote = document.querySelector("#editor-note");
+    const consoleOutput = document.querySelector("#console-output");
+    const consoleCount = document.querySelector("#console-count");
+    const runtimeStatus = document.querySelector("#runtime-status");
+    const runtimeLabel = document.querySelector("#runtime-label");
+    const runAllButton = document.querySelector("#run-all");
+    let selectedFile = "server.js";
+    let running = false;
+    let port = 3000;
+    let requestCount = 0;
+    let outputLines = ["Ready when you are! Press ▶ Run, then try a route below."];
+
+    function renderEditor() {
+      editor.value = files[selectedFile];
+      activeFile.textContent = selectedFile;
+      const editable = selectedFile === ".env" || selectedFile === "data.json";
+      editor.readOnly = !editable;
+      editorState.textContent = editable ? "editable · changes apply when you run" : "reference code · read only";
+      editorNote.innerHTML = editable
+        ? `Changes to <code>${selectedFile}</code> are used by the browser preview after you press Run.`
+        : "The browser preview models these routes. Edit <code>.env</code> or <code>data.json</code> to change its port or response; JavaScript edits run with real Node.js on your computer.";
+      tabs.forEach(tab => tab.setAttribute("aria-selected", String(tab.dataset.file === selectedFile)));
+    }
+
+    function log(message) {
+      outputLines.push(message);
+      if (outputLines.length > 40) outputLines = outputLines.slice(-40);
+      consoleOutput.textContent = outputLines.join("\n");
+      consoleOutput.scrollTop = consoleOutput.scrollHeight;
+      consoleCount.textContent = requestCount ? `${requestCount} request${requestCount === 1 ? "" : "s"} ✿` : "waiting ✿";
+    }
+
+    function setRuntime(isRunning, label) {
+      running = isRunning;
+      runtimeStatus.className = `runtime ${isRunning ? "online" : "offline"}`;
+      runtimeLabel.textContent = label;
+      runAllButton.disabled = !isRunning;
+    }
+
+    function getPort() {
+      const match = files[".env"].match(/^\s*PORT\s*=\s*(.*?)\s*$/m);
+      const value = match?.[1]?.trim().replace(/^(['"])(.*)\1$/, "$2");
+      const nextPort = Number(value || 3000);
+      if (!Number.isInteger(nextPort) || nextPort < 1 || nextPort > 65535) {
+        throw new Error("PORT must be a whole number between 1 and 65535.");
+      }
+      return nextPort;
+    }
+
+    function startServer() {
+      try {
+        port = getPort();
+        requestCount = 0;
+        outputLines = [`Server running at http://localhost:${port}`, "Choose a route below to send a request."];
+        setRuntime(true, `Server running · port ${port}`);
+        log("");
+      } catch (error) {
+        setRuntime(false, "Couldn't start");
+        log(`Error: ${error.message}`);
+      }
+    }
+
+    function responseFor(requestPath) {
+      const url = new URL(requestPath, "http://localhost");
+      if (url.pathname === "/") return { status: 200, body: "Welcome", type: "text" };
+      if (url.pathname === "/time") {
+        return { status: 200, body: { time: new Date().toISOString() }, type: "json" };
+      }
+      if (url.pathname === "/data") {
+        try {
+          return { status: 200, body: JSON.parse(files["data.json"]), type: "json" };
+        } catch (error) {
+          return { status: 500, body: "Internal Server Error", type: "text", error: error.message };
+        }
+      }
+      return { status: 404, body: "Not Found", type: "text" };
+    }
+
+    function isExpected(requestPath, response) {
+      const path = new URL(requestPath, "http://localhost").pathname;
+      if (path === "/") return response.status === 200 && response.body === "Welcome";
+      if (path === "/time") return response.status === 200 && typeof response.body?.time === "string";
+      if (path === "/data") return response.status === 200 && response.body !== null && typeof response.body === "object";
+      return response.status === 404 && response.body === "Not Found";
+    }
+
+    function displayResponse(requestPath, response) {
+      const rendered = typeof response.body === "string" ? response.body : JSON.stringify(response.body, null, 2);
+      log(`> GET ${requestPath}`);
+      log(`< ${response.status} ${response.status === 200 ? "OK" : response.status === 404 ? "Not Found" : "Internal Server Error"}`);
+      log(rendered);
+      if (response.error) log(`Error reading data.json: ${response.error}`);
+      log("");
+    }
+
+    function runRequest(requestPath) {
+      if (!running) {
+        log("The server is stopped. Press ▶ Run before sending a request.");
+        return false;
+      }
+      requestCount += 1;
+      const response = responseFor(requestPath);
+      const ok = isExpected(requestPath, response);
+      const row = document.querySelector(`[data-test-path="${new URL(requestPath, "http://localhost").pathname}"]`);
+      if (row) {
+        const got = row.querySelector(".got");
+        const result = row.querySelector(".result-tag");
+        got.textContent = String(response.status);
+        got.className = `got ${ok ? "good" : "bad"}`;
+        result.textContent = ok ? "✓ pass" : "× check";
+        result.className = `result-tag ${ok ? "good" : "bad"}`;
+      }
+      displayResponse(requestPath, response);
+      consoleCount.textContent = `${requestCount} request${requestCount === 1 ? "" : "s"} ✿`;
+      return ok;
+    }
+
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      selectedFile = tab.dataset.file;
+      renderEditor();
+    }));
+
+    editor.addEventListener("input", () => {
+      if (editor.readOnly) return;
+      files[selectedFile] = editor.value;
+      editorState.textContent = "edited · press Run to apply";
+    });
+
+    document.querySelector("#run-server").addEventListener("click", startServer);
+    document.querySelector("#reset-lab").addEventListener("click", () => {
+      Object.assign(files, defaultFiles);
+      selectedFile = "server.js";
+      requestCount = 0;
+      outputLines = ["Files reset. Press ▶ Run to start again."];
+      setRuntime(false, "Server stopped");
+      document.querySelectorAll("tbody tr").forEach(row => {
+        row.querySelector(".got").textContent = "not run yet";
+        row.querySelector(".got").className = "got";
+        row.querySelector(".result-tag").textContent = "○ waiting";
+        row.querySelector(".result-tag").className = "result-tag";
+      });
+      renderEditor();
+      log("");
+    });
+
+    document.querySelectorAll("[data-request]").forEach(button => {
+      button.addEventListener("click", () => runRequest(button.dataset.request));
+    });
+
+    runAllButton.addEventListener("click", () => {
+      if (!running) return;
+      document.querySelectorAll("tbody tr").forEach(row => runRequest(row.dataset.testPath));
+    });
+
+    renderEditor();
+  </script>
+</body>
+</html>

@@ -353,6 +353,16 @@
             margin-top: 42px;
         }
 
+        .week14-part + .week14-part {
+            margin-top: 24px;
+        }
+
+        .week14-part-title {
+            margin: 0 0 10px;
+            color: var(--purple-dark);
+            font-size: 18px;
+        }
+
         .week14-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1025,18 +1035,31 @@
                     </summary>
 
                     <div class="sub-options">
-                        <details open>
+                        <details>
                             <summary>
-                                GitHub Portfolio
+                                Part 1
                                 <span class="day-arrow" aria-hidden="true">▼</span>
                             </summary>
 
-                            <nav class="nested-links" aria-label="Week 14 portfolio">
+                            <nav class="nested-links" aria-label="Week 14 Part 1 projects">
                                 <ul>
-                                    <li><a href="week%2014/github-portfolio.html" target="_blank" rel="noopener noreferrer">Cute GitHub Portfolio</a></li>
-                                    <li><a href="week%2014/github-portfolio.html#projects" target="_blank" rel="noopener noreferrer">GitHub Projects</a></li>
-                                    <li><a href="week%2014/repository-explorer.html" target="_blank" rel="noopener noreferrer">Repository Explorer</a></li>
-                                    <li><a href="week%2014/fetch-api-exercises.html" target="_blank" rel="noopener noreferrer">React Fetch API Exercises</a></li>
+                                    <li><a href="week%2014/part1/github-portfolio.html" target="_blank" rel="noopener noreferrer">Cute GitHub Portfolio</a></li>
+                                    <li><a href="week%2014/part1/github-portfolio.html#projects" target="_blank" rel="noopener noreferrer">GitHub Projects</a></li>
+                                    <li><a href="week%2014/part1/repository-explorer.html" target="_blank" rel="noopener noreferrer">Repository Explorer</a></li>
+                                    <li><a href="week%2014/part1/fetch-api-exercises.html" target="_blank" rel="noopener noreferrer">React Fetch API Exercises</a></li>
+                                </ul>
+                            </nav>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Part 2
+                                <span class="day-arrow" aria-hidden="true">▼</span>
+                            </summary>
+
+                            <nav class="nested-links" aria-label="Week 14 Part 2 projects">
+                                <ul>
+                                    <li><a href="week%2014/part2/lab_01_simple_nodejs_server/index.html" target="_blank" rel="noopener noreferrer">Tiny Node.js Server Lab</a></li>
                                 </ul>
                             </nav>
                         </details>
@@ -1048,25 +1071,38 @@
 
         <section class="week14-section" aria-labelledby="week14-title">
             <div class="section-heading">
-                <h2 id="week14-title">Week 14 · GitHub projects</h2>
+                <h2 id="week14-title">Week 14 · Projects by part</h2>
                 <p>Choose a project</p>
             </div>
-            <div class="week14-grid">
-                <a class="week14-card" href="week%2014/github-portfolio.html" target="_blank" rel="noopener noreferrer">
-                    <strong>GitHub Portfolio</strong>
-                    <span>A cute pastel profile and project showcase using live GitHub data.</span>
-                    <em>Open portfolio ↗</em>
-                </a>
-                <a class="week14-card" href="week%2014/repository-explorer.html" target="_blank" rel="noopener noreferrer">
-                    <strong>Repository Explorer</strong>
-                    <span>Search GitHub accounts and filter repositories by programming language.</span>
-                    <em>Explore repositories ↗</em>
-                </a>
-                <a class="week14-card" href="week%2014/fetch-api-exercises.html" target="_blank" rel="noopener noreferrer">
-                    <strong>React Fetch API</strong>
-                    <span>Practice fetch requests, loading states, HTTP status, and JSON responses.</span>
-                    <em>Run API exercises ↗</em>
-                </a>
+            <div class="week14-part">
+                <h3 class="week14-part-title">Part 1 · GitHub and API practice</h3>
+                <div class="week14-grid">
+                    <a class="week14-card" href="week%2014/part1/github-portfolio.html" target="_blank" rel="noopener noreferrer">
+                        <strong>GitHub Portfolio</strong>
+                        <span>A cute pastel profile and project showcase using live GitHub data.</span>
+                        <em>Open portfolio ↗</em>
+                    </a>
+                    <a class="week14-card" href="week%2014/part1/repository-explorer.html" target="_blank" rel="noopener noreferrer">
+                        <strong>Repository Explorer</strong>
+                        <span>Search GitHub accounts and filter repositories by programming language.</span>
+                        <em>Explore repositories ↗</em>
+                    </a>
+                    <a class="week14-card" href="week%2014/part1/fetch-api-exercises.html" target="_blank" rel="noopener noreferrer">
+                        <strong>React Fetch API</strong>
+                        <span>Practice fetch requests, loading states, HTTP status, and JSON responses.</span>
+                        <em>Run API exercises ↗</em>
+                    </a>
+                </div>
+            </div>
+            <div class="week14-part">
+                <h3 class="week14-part-title">Part 2 · Node.js server</h3>
+                <div class="week14-grid">
+                    <a class="week14-card" href="week%2014/part2/lab_01_simple_nodejs_server/index.html" target="_blank" rel="noopener noreferrer">
+                        <strong>Tiny Node.js Server</strong>
+                        <span>Build and test a Node.js server with live routes, JSON data, and a cute interactive lab.</span>
+                        <em>Open the server lab ↗</em>
+                    </a>
+                </div>
             </div>
         </section>
 
