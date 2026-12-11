@@ -188,11 +188,33 @@
     .exercise-body p { margin: 0; }
     .exercise-body pre { overflow: auto; margin: 10px 0; padding: 12px; border-radius: 10px; background: #f8f5fb; color: #655773; font: 11px/1.65 "SFMono-Regular", Consolas, monospace; }
     .answer { padding: 11px 13px; border-left: 3px solid var(--pink); border-radius: 8px; background: var(--pink-soft); }
+    .grade-json {
+      display: block; width: 100%; min-height: 235px; margin: 14px 0;
+      padding: 13px; border: 1px solid var(--line); border-radius: 12px;
+      background: #fff; color: var(--ink); font: 12px/1.7 "SFMono-Regular", Consolas, monospace;
+    }
+    .grade-json:focus-visible { outline: 3px solid #a68bc6; outline-offset: 2px; }
+    .grade-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .grade-error { margin: 12px 0 0; color: #a63f5d; font-weight: 800; }
+    .grade-error:empty { display: none; }
+    .grade-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 15px; }
+    .grade-summary > div { padding: 13px; border-radius: 12px; background: var(--lavender-soft); }
+    .grade-summary > div:first-child { background: var(--mint-soft); }
+    .grade-summary strong { display: block; color: #6d557e; font: 900 21px "Nunito", sans-serif; }
+    .grade-summary span { color: var(--muted); font-size: 11px; font-weight: 800; }
+    .grade-report { overflow-x: auto; margin-top: 15px; border: 1px solid var(--line); border-radius: 14px; }
+    .grade-report table { min-width: 590px; }
+    .grade-report td:last-child { font-weight: 900; }
+    .grade-output {
+      overflow: auto; margin: 13px 0 0; padding: 13px; border-radius: 12px;
+      background: #fcfaff; color: #655773; font: 12px/1.7 "SFMono-Regular", Consolas, monospace;
+    }
     footer { padding: 25px 0 10px; color: var(--muted); text-align: center; font-size: 11px; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
     @media (max-width: 720px) {
       body { padding: 20px 14px 40px; }
       .steps, .two-col, .extension-grid { grid-template-columns: 1fr; }
+      .grade-summary { grid-template-columns: 1fr; }
       .card, .extension { padding: 18px; }
       .project-path { align-items: flex-start; flex-direction: column; }
       .project-path a { align-self: flex-start; }
@@ -352,6 +374,45 @@ npm start</code></pre>
         </ul>
       </section>
     </div>
+
+    <section class="card" aria-labelledby="grades-title">
+      <div class="eyebrow">Node.js practice · JSON data</div>
+      <h2 id="grades-title">Grade calculator 📊</h2>
+      <p>Enter five students with three scores each. Calculate their averages and letter grades, then review the class average and grade distribution. Scores must be numbers from 0 to 100.</p>
+      <label class="sr-only" for="grade-input">Students and assignment scores in JSON format</label>
+      <textarea class="grade-json" id="grade-input" spellcheck="false" aria-describedby="grade-error">[
+  { "name": "Nisha", "scores": [84, 79, 90] },
+  { "name": "Rohan", "scores": [62, 58, 66] },
+  { "name": "Priya", "scores": [95, 89, 93] },
+  { "name": "Kiran", "scores": [71, 74, 68] },
+  { "name": "Anita", "scores": [52, 47, 55] }
+]</textarea>
+      <div class="grade-actions">
+        <button class="button" id="calculate-grades" type="button">Calculate grades</button>
+        <button class="button soft" id="toggle-grade-results" type="button" aria-expanded="false" aria-controls="grade-results">Show result</button>
+      </div>
+      <p class="grade-error" id="grade-error" role="alert"></p>
+      <div id="grade-results" hidden>
+        <div class="grade-report" aria-live="polite">
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Assignment 1</th><th>Assignment 2</th><th>Assignment 3</th><th>Average</th><th>Grade</th></tr>
+            </thead>
+            <tbody id="grade-rows"></tbody>
+          </table>
+        </div>
+        <div class="grade-summary" aria-live="polite">
+          <div><span>Class average</span><strong id="class-average">—</strong></div>
+          <div><span>Grade distribution</span><strong id="grade-distribution">—</strong></div>
+        </div>
+        <div class="grade-actions" style="margin-top: 13px">
+          <button class="button soft" id="download-grades" type="button">Download JSON</button>
+          <button class="button soft" id="toggle-grade-json" type="button" aria-expanded="false" aria-controls="grade-output">Show report JSON</button>
+        </div>
+        <pre class="grade-output" id="grade-output" hidden></pre>
+        <p class="tip">Grade thresholds — A: 90+ · B: 80+ · C: 70+ · D: 60+ · F: below 60. Averages are rounded to two decimal places.</p>
+      </div>
+    </section>
 
     <section class="extension" aria-labelledby="extension-title">
       <div class="eyebrow">Extension · deployment idea</div>
@@ -660,7 +721,139 @@ server.listen(port, "0.0.0.0", () => {
       document.querySelectorAll("tbody tr").forEach(row => runRequest(row.dataset.testPath));
     });
 
+    const gradeInput = document.querySelector("#grade-input");
+    const gradeError = document.querySelector("#grade-error");
+    const gradeRows = document.querySelector("#grade-rows");
+    const classAverage = document.querySelector("#class-average");
+    const gradeDistribution = document.querySelector("#grade-distribution");
+    const gradeOutput = document.querySelector("#grade-output");
+    const gradeResults = document.querySelector("#grade-results");
+    const toggleGradeResults = document.querySelector("#toggle-grade-results");
+    const toggleGradeJson = document.querySelector("#toggle-grade-json");
+    let gradeReport;
+
+    function gradeFor(average) {
+      if (average >= 90) return "A";
+      if (average >= 80) return "B";
+      if (average >= 70) return "C";
+      if (average >= 60) return "D";
+      return "F";
+    }
+
+    function calculateGradeReport() {
+      let students;
+      try {
+        students = JSON.parse(gradeInput.value);
+      } catch {
+        throw new Error("That JSON is not valid. Check the brackets, quotes, and commas.");
+      }
+
+      if (!Array.isArray(students) || students.length !== 5) {
+        throw new Error("Enter exactly five students.");
+      }
+
+      const invalidStudent = students.findIndex(student =>
+        !student ||
+        typeof student.name !== "string" ||
+        !student.name.trim() ||
+        !Array.isArray(student.scores) ||
+        student.scores.length !== 3 ||
+        student.scores.some(score => typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 100)
+      );
+      if (invalidStudent !== -1) {
+        throw new Error(`Student ${invalidStudent + 1} needs a name and three scores from 0 to 100.`);
+      }
+
+      const report = students.map(student => {
+        const average = Number((student.scores.reduce((sum, score) => sum + score, 0) / student.scores.length).toFixed(2));
+        return { name: student.name.trim(), scores: student.scores, average, grade: gradeFor(average) };
+      });
+      const distribution = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+      report.forEach(student => { distribution[student.grade] += 1; });
+      const average = Number((report.reduce((sum, student) => sum + student.average, 0) / report.length).toFixed(2));
+
+      return { students: report, classAverage: average, distribution };
+    }
+
+    function renderGradeReport() {
+      try {
+        gradeReport = calculateGradeReport();
+        gradeError.textContent = "";
+        gradeInput.removeAttribute("aria-invalid");
+        gradeRows.replaceChildren();
+
+        gradeReport.students.forEach(student => {
+          const row = document.createElement("tr");
+          [student.name, ...student.scores, student.average.toFixed(2), student.grade].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = String(value);
+            row.appendChild(cell);
+          });
+          gradeRows.appendChild(row);
+        });
+
+        classAverage.textContent = gradeReport.classAverage.toFixed(2);
+        gradeDistribution.textContent = `A: ${gradeReport.distribution.A} · B: ${gradeReport.distribution.B} · C: ${gradeReport.distribution.C} · D: ${gradeReport.distribution.D} · F: ${gradeReport.distribution.F}`;
+        gradeOutput.textContent = JSON.stringify({
+          students: gradeReport.students.map(({ name, average, grade }) => ({ name, average, grade })),
+          classAverage: gradeReport.classAverage,
+          distribution: gradeReport.distribution
+        }, null, 2);
+        return true;
+      } catch (error) {
+        gradeReport = null;
+        gradeError.textContent = error.message;
+        gradeInput.setAttribute("aria-invalid", "true");
+        return false;
+      }
+    }
+
+    document.querySelector("#calculate-grades").addEventListener("click", () => {
+      gradeResults.hidden = true;
+      toggleGradeResults.setAttribute("aria-expanded", "false");
+      toggleGradeResults.textContent = "Show result";
+      gradeOutput.hidden = true;
+      toggleGradeJson.setAttribute("aria-expanded", "false");
+      toggleGradeJson.textContent = "Show report JSON";
+      renderGradeReport();
+    });
+    gradeInput.addEventListener("input", () => {
+      gradeReport = null;
+      gradeResults.hidden = true;
+      toggleGradeResults.setAttribute("aria-expanded", "false");
+      toggleGradeResults.textContent = "Show result";
+      gradeOutput.hidden = true;
+      toggleGradeJson.setAttribute("aria-expanded", "false");
+      toggleGradeJson.textContent = "Show report JSON";
+      gradeError.textContent = "";
+      gradeInput.removeAttribute("aria-invalid");
+    });
+    toggleGradeResults.addEventListener("click", () => {
+      if (gradeResults.hidden && !gradeReport && !renderGradeReport()) return;
+      gradeResults.hidden = !gradeResults.hidden;
+      toggleGradeResults.setAttribute("aria-expanded", String(!gradeResults.hidden));
+      toggleGradeResults.textContent = gradeResults.hidden ? "Show result" : "Hide result";
+    });
+    document.querySelector("#download-grades").addEventListener("click", () => {
+      if (!gradeReport) return;
+      const blob = new Blob([gradeOutput.textContent], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "grades.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    });
+    toggleGradeJson.addEventListener("click", () => {
+      gradeOutput.hidden = !gradeOutput.hidden;
+      toggleGradeJson.setAttribute("aria-expanded", String(!gradeOutput.hidden));
+      toggleGradeJson.textContent = gradeOutput.hidden ? "Show report JSON" : "Hide report JSON";
+    });
+
     renderEditor();
+    renderGradeReport();
   </script>
 </body>
 </html>
