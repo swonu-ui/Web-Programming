@@ -389,7 +389,7 @@ npm start</code></pre>
 ]</textarea>
       <div class="grade-actions">
         <button class="button" id="calculate-grades" type="button">Calculate grades</button>
-        <button class="button soft" id="toggle-grade-results" type="button" aria-expanded="false" aria-controls="grade-results">Show result</button>
+        <button class="button soft" id="toggle-grade-results" type="button" aria-expanded="false" aria-controls="grade-results" disabled>Show result</button>
       </div>
       <p class="grade-error" id="grade-error" role="alert"></p>
       <div id="grade-results" hidden>
@@ -780,6 +780,7 @@ server.listen(port, "0.0.0.0", () => {
         gradeReport = calculateGradeReport();
         gradeError.textContent = "";
         gradeInput.removeAttribute("aria-invalid");
+        toggleGradeResults.disabled = false;
         gradeRows.replaceChildren();
 
         gradeReport.students.forEach(student => {
@@ -802,6 +803,7 @@ server.listen(port, "0.0.0.0", () => {
         return true;
       } catch (error) {
         gradeReport = null;
+        toggleGradeResults.disabled = true;
         gradeError.textContent = error.message;
         gradeInput.setAttribute("aria-invalid", "true");
         return false;
@@ -812,6 +814,7 @@ server.listen(port, "0.0.0.0", () => {
       gradeResults.hidden = true;
       toggleGradeResults.setAttribute("aria-expanded", "false");
       toggleGradeResults.textContent = "Show result";
+      toggleGradeResults.disabled = true;
       gradeOutput.hidden = true;
       toggleGradeJson.setAttribute("aria-expanded", "false");
       toggleGradeJson.textContent = "Show report JSON";
@@ -822,6 +825,7 @@ server.listen(port, "0.0.0.0", () => {
       gradeResults.hidden = true;
       toggleGradeResults.setAttribute("aria-expanded", "false");
       toggleGradeResults.textContent = "Show result";
+      toggleGradeResults.disabled = true;
       gradeOutput.hidden = true;
       toggleGradeJson.setAttribute("aria-expanded", "false");
       toggleGradeJson.textContent = "Show report JSON";
@@ -829,7 +833,7 @@ server.listen(port, "0.0.0.0", () => {
       gradeInput.removeAttribute("aria-invalid");
     });
     toggleGradeResults.addEventListener("click", () => {
-      if (gradeResults.hidden && !gradeReport && !renderGradeReport()) return;
+      if (!gradeReport) return;
       gradeResults.hidden = !gradeResults.hidden;
       toggleGradeResults.setAttribute("aria-expanded", String(!gradeResults.hidden));
       toggleGradeResults.textContent = gradeResults.hidden ? "Show result" : "Hide result";
@@ -853,7 +857,6 @@ server.listen(port, "0.0.0.0", () => {
     });
 
     renderEditor();
-    renderGradeReport();
   </script>
 </body>
 </html>
